@@ -38,9 +38,10 @@
             <div class="mb-3"><label class="form-label" for="poCat">Chuyên mục *</label><input class="form-control" id="poCat" list="catList" maxlength="40"><datalist id="catList"></datalist></div>
             <div class="mb-3"><div class="form-label">Ảnh bìa</div>
               <div class="post-thumb" id="poImg"></div>
-              <div class="d-flex gap-2 mt-2"><label class="btn btn-sm btn-outline-dark mb-0" for="poFile">Tải ảnh</label><input type="file" id="poFile" accept="image/*" hidden>
-                <button type="button" class="btn btn-sm btn-light" id="poNoImg">Bỏ ảnh</button></div></div>
-            <div class="mb-3"><label class="form-label" for="poProduct">Sản phẩm liên quan <span class="small text-muted">(dùng làm ảnh bìa nếu không tải ảnh)</span></label>
+              <div class="d-flex gap-2 mt-2"><label class="btn btn-sm btn-outline-dark mb-0" for="poFile">Chọn ảnh</label><input type="file" id="poFile" accept="image/*" hidden>
+                <button type="button" class="btn btn-sm btn-light" id="poNoImg">Bỏ ảnh</button></div>
+              <div class="small text-muted mt-1">Chép ảnh vào thư mục <code>${Utils.imgDir.post}</code> trước, rồi chọn ảnh từ thư mục đó.</div></div>
+            <div class="mb-3"><label class="form-label" for="poProduct">Sản phẩm liên quan <span class="small text-muted">(dùng làm ảnh bìa nếu không chọn ảnh)</span></label>
               <select class="form-select" id="poProduct"><option value="">— Không —</option>${Catalog.products(true).map(p => `<option value="${p.id}">${Utils.escape(p.name)}</option>`).join('')}</select></div>
             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="poPublish"><label class="form-check-label" for="poPublish">Xuất bản</label></div>
           </div>
@@ -105,7 +106,7 @@
   $('#poFile').addEventListener('change', async e => {
     const f = e.target.files[0];
     if (!f) return;
-    try { image = await Utils.readImage(f, 1200, 0.8); paintImg(); } catch { Utils.toast('Không đọc được ảnh.', 'error'); }
+    try { image = await Utils.pickImage(f, Utils.imgDir.post); paintImg(); } catch (err) { Utils.toast(Utils.escape(err.message), 'error'); }
     e.target.value = '';
   });
   $('#poNoImg').addEventListener('click', () => { image = ''; paintImg(); });

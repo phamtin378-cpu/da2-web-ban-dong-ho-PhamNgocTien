@@ -15,8 +15,6 @@ const Auth = {
     return !!u && roles.includes(u.role);
   },
 
-  isStaff() { return Auth.is('staff', 'admin'); },
-
   login(account, password) {
     const key = String(account).trim().toLowerCase();
     const u = DB.all('users').find(x => x.email.toLowerCase() === key || x.phone === key);

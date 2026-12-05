@@ -67,13 +67,12 @@ const Admin = {
       <nav class="as-nav" aria-label="Menu quản trị">${menu}</nav>
       <div class="as-foot"><a href="../index.html" target="_blank" rel="noopener"><i class="bi bi-shop"></i><span>Xem cửa hàng</span></a></div>`;
     $('#adminTop').innerHTML = `
-      <button class="btn btn-light d-lg-none" id="sideToggle" aria-label="Mở menu"><i class="bi bi-list"></i></button>
       <h1 class="at-title">${title}</h1>
       <div class="ms-auto d-flex align-items-center gap-2">
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
             <span class="avatar-sm">${Utils.escape(u.name.trim().split(' ').pop()[0])}</span>
-            <span class="d-none d-sm-inline text-start lh-sm"><span class="d-block small fw-semibold">${Utils.escape(u.name)}</span><span class="d-block small text-muted">${Auth.ROLES[u.role]}</span></span>
+            <span class="text-start lh-sm"><span class="d-block small fw-semibold">${Utils.escape(u.name)}</span><span class="d-block small text-muted">${Auth.ROLES[u.role]}</span></span>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm">
             <li><a class="dropdown-item" href="../index.html" target="_blank" rel="noopener"><i class="bi bi-shop me-2"></i>Xem cửa hàng</a></li>
@@ -83,8 +82,6 @@ const Admin = {
         </div>
       </div>`;
     $('#adminLogout').addEventListener('click', () => Auth.logout());
-    $('#sideToggle').addEventListener('click', () => document.body.classList.toggle('side-open'));
-    $('#sideBackdrop').addEventListener('click', () => document.body.classList.remove('side-open'));
     return true;
   },
 

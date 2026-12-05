@@ -266,7 +266,6 @@
                   <div class="small mt-1">${Reviews.stars(r.rating)} <span class="text-muted-2 ms-1">${Utils.formatDate(r.createdAt)}</span></div>
                   ${r.title ? `<div class="fw-semibold mt-2">${Utils.escape(r.title)}</div>` : ''}
                   <p class="mb-1">${Utils.escape(r.content)}</p>
-                  ${r.images.length ? `<div class="rv-images">${r.images.map(s => `<img src="${s}" alt="" width="56" height="56" class="rounded-2 object-fit-cover">`).join('')}</div>` : ''}
                   ${r.reply ? `<div class="rv-reply"><strong class="small">Phản hồi từ cửa hàng:</strong> ${Utils.escape(r.reply.content)}</div>` : ''}
                   <div class="rv-actions mt-2">
                     <span class="small text-muted-2"><i class="bi bi-hand-thumbs-up"></i> ${r.helpful.length} hữu ích</span>

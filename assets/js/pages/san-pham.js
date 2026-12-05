@@ -156,8 +156,6 @@
     $('#activeFilters').innerHTML = chips.length ? chips.map(([t, v, l]) =>
       `<button class="filter-chip" data-type="${t}" data-value="${Utils.escape(v)}">${Utils.escape(l)} <i class="bi bi-x"></i></button>`).join('') +
       '<button class="btn btn-link btn-sm text-dark js-clear-all">Xóa tất cả</button>' : '';
-    const n = chips.length;
-    $$('.js-filter-badge').forEach(b => { b.textContent = n; b.hidden = !n; });
   }
 
   /* ---------- Danh sách ---------- */

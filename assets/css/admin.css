@@ -17,7 +17,6 @@
 .as-nav a i, .as-foot a i { font-size: 17px; }
 .as-nav a em { margin-left: auto; font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--sale); color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .as-foot { padding: 10px; border-top: 1px solid #262626; }
-.side-backdrop { display: none; }
 
 /* Vùng chính */
 .admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -89,21 +88,3 @@ a.kpi:hover { border-color: var(--ink); transform: translateY(-2px); }
 .post-thumb { aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: var(--soft); display: flex; align-items: center; justify-content: center; }
 .post-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-@media (max-width: 991.98px) {
-  .admin-side { position: fixed; left: 0; top: 0; transform: translateX(-100%); transition: transform .25s; }
-  .side-open .admin-side { transform: none; }
-  .side-open .side-backdrop { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .4); z-index: 1035; }
-  .admin-top { padding: 0 16px; }
-  .admin-content { padding: 16px; }
-  .rv-admin { flex-wrap: wrap; }
-  .admin-h2 { font-size: 16px; }
-  .panel { padding: 16px; }
-}
-@media (max-width: 575.98px) {
-  .kpi { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
-  .kpi > i { width: 36px; height: 36px; font-size: 17px; }
-  .kpi-value { font-size: 17px; white-space: nowrap; }
-  .chart-box { height: 260px; }
-  .at-title { font-size: 17px; }
-  .rv-admin-actions { flex-direction: row; flex-wrap: wrap; width: 100%; }
-}

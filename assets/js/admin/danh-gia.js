@@ -67,7 +67,6 @@
             ${r.title ? `<div class="fw-semibold mt-2">${Utils.escape(r.title)}</div>` : ''}
             <div>${Utils.escape(r.content)}</div>
             ${r.tags.length ? `<div class="rv-tags mt-1">${r.tags.map(t => `<span>${Utils.escape(t)}</span>`).join('')}</div>` : ''}
-            ${r.images.length ? `<div class="rv-images mt-1">${r.images.map(s => `<img src="${s}" alt="" width="56" height="56" class="rounded-2 object-fit-cover">`).join('')}</div>` : ''}
             ${r.reply ? `<div class="rv-reply small"><strong>Phản hồi:</strong> ${Utils.escape(r.reply.content)}</div>` : ''}
           </div>
           <div class="rv-admin-actions">

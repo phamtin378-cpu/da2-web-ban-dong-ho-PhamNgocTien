@@ -111,7 +111,7 @@ Layout.init();
     root.innerHTML = `
     <div class="row g-4">
       <div class="col-lg-8">
-        <div class="cart-head d-none d-md-grid"><span>Sản phẩm</span><span>Số lượng</span><span class="text-end">Thành tiền</span><span></span></div>
+        <div class="cart-head"><span>Sản phẩm</span><span>Số lượng</span><span class="text-end">Thành tiền</span><span></span></div>
         <div id="cartLines">${calc.lines.map(lineHtml).join('')}</div>
         <div class="d-flex justify-content-between mt-3">
           <a href="san-pham.html" class="btn btn-link text-dark px-0"><i class="bi bi-arrow-left me-1"></i>Tiếp tục mua sắm</a>

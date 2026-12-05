@@ -1,18 +1,18 @@
-// Header, footer, menu mobile, nút nổi – dùng chung cho mọi trang phía khách.
+// Header, footer, nút lên đầu trang – dùng chung cho mọi trang phía khách.
 const Layout = (() => {
   const S = () => DB.settings();
 
   function accountMenu() {
     const u = Auth.user();
     if (!u) {
-      return `<a href="${Auth.loginUrl()}" class="hd-icon" title="Đăng nhập"><i class="bi bi-person"></i><span class="hd-icon-label d-none d-xl-inline">Đăng nhập</span></a>`;
+      return `<a href="${Auth.loginUrl()}" class="hd-icon" title="Đăng nhập"><i class="bi bi-person"></i><span class="hd-icon-label">Đăng nhập</span></a>`;
     }
     const internal = u.role !== 'customer';
     return `
     <div class="dropdown">
       <button class="hd-icon dropdown-toggle no-caret" data-bs-toggle="dropdown" aria-expanded="false" title="Tài khoản">
         <span class="avatar-sm">${Utils.escape(u.name.trim().split(' ').pop()[0] || 'U')}</span>
-        <span class="hd-icon-label d-none d-xl-inline">${Utils.escape(u.name.split(' ').pop())}</span>
+        <span class="hd-icon-label">${Utils.escape(u.name.split(' ').pop())}</span>
       </button>
       <ul class="dropdown-menu dropdown-menu-end shadow-sm">
         <li class="px-3 py-2 small"><div class="fw-semibold">${Utils.escape(u.name)}</div><div class="text-muted">${Auth.ROLES[u.role]}</div></li>
@@ -61,7 +61,7 @@ const Layout = (() => {
     const s = S();
     const parents = Catalog.parents();
     return `
-    <div class="topbar d-none d-md-block"><div class="container d-flex justify-content-between align-items-center">
+    <div class="topbar"><div class="container d-flex justify-content-between align-items-center">
       <div>${s.workingHours}</div>
       <div class="d-flex gap-4">
         <a href="${ROOT}khuyen-mai.html"><i class="bi bi-gift me-1"></i>Khuyến mãi</a>
@@ -71,26 +71,19 @@ const Layout = (() => {
     </div></div>
     <header class="site-header">
       <div class="container header-main">
-        <button class="hd-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Mở menu"><i class="bi bi-list"></i></button>
         <a href="${ROOT}index.html" class="logo" aria-label="${s.storeName} – Trang chủ">TIME<span>HOUSE</span></a>
-        <form class="hd-search d-none d-lg-flex" role="search" action="${ROOT}san-pham.html">
+        <form class="hd-search" role="search" action="${ROOT}san-pham.html">
           <i class="bi bi-search"></i>
           <input type="search" name="q" placeholder="Tìm đồng hồ, thương hiệu, mã sản phẩm…" autocomplete="off" value="${Utils.escape(Utils.param('q') || '')}" aria-label="Tìm kiếm">
           <div class="search-suggest"></div>
         </form>
         <div class="hd-actions">
-          <button class="hd-icon d-lg-none js-search-toggle" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
           ${accountMenu()}
-          <a href="${ROOT}yeu-thich.html" class="hd-icon d-none d-sm-inline-flex" title="Yêu thích"><i class="bi bi-heart"></i><span class="hd-badge js-wish-count"></span></a>
+          <a href="${ROOT}yeu-thich.html" class="hd-icon" title="Yêu thích"><i class="bi bi-heart"></i><span class="hd-badge js-wish-count"></span></a>
           <a href="${ROOT}gio-hang.html" class="hd-icon" title="Giỏ hàng"><i class="bi bi-bag"></i><span class="hd-badge js-cart-count"></span></a>
         </div>
       </div>
-      <form class="hd-search hd-search-mobile d-lg-none container" role="search" action="${ROOT}san-pham.html" hidden>
-        <i class="bi bi-search"></i>
-        <input type="search" name="q" placeholder="Tìm kiếm sản phẩm…" autocomplete="off" aria-label="Tìm kiếm">
-        <div class="search-suggest"></div>
-      </form>
-      <nav class="main-nav d-none d-lg-block" aria-label="Danh mục chính"><div class="container">
+      <nav class="main-nav" aria-label="Danh mục chính"><div class="container">
         <ul class="nav-list">
           <li class="${active === 'home' ? 'active' : ''}"><a href="${ROOT}index.html"><i class="bi bi-house-door me-1"></i>Trang chủ</a></li>
           ${parents.map(p => `<li class="has-mega${active === p.id ? ' active' : ''}"><a href="${Catalog.catUrl(p.id)}">${p.short || p.name}</a>${megaMenu(p)}</li>`).join('')}
@@ -99,35 +92,7 @@ const Layout = (() => {
           <li class="${active === 'news' ? 'active' : ''}"><a href="${ROOT}tin-tuc.html">Tin tức</a></li>
         </ul>
       </div></nav>
-    </header>
-
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
-      <div class="offcanvas-header border-bottom">
-        <span class="logo" id="mobileMenuLabel">TIME<span>HOUSE</span></span>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
-      </div>
-      <div class="offcanvas-body p-0">
-        <div class="mobile-links"><a href="${ROOT}index.html" class="fw-semibold"><i class="bi bi-house-door me-2"></i>Trang chủ</a></div>
-        <div class="accordion accordion-flush" id="mobileCats">
-          ${parents.map(p => `
-          <div class="accordion-item">
-            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mc-${p.id}">
-              <i class="bi ${p.icon} me-2"></i>${p.name}</button></h2>
-            <div id="mc-${p.id}" class="accordion-collapse collapse" data-bs-parent="#mobileCats"><div class="accordion-body py-2">
-              <a class="d-block py-2 fw-semibold" href="${Catalog.catUrl(p.id)}">Tất cả ${p.name.toLowerCase()}</a>
-              ${Catalog.children(p.id).map(k => `<a class="d-block py-2" href="${Catalog.catUrl(k.id)}">${k.name}</a>`).join('')}
-            </div></div>
-          </div>`).join('')}
-        </div>
-        <div class="mobile-links">
-          <a href="${ROOT}khuyen-mai.html"><i class="bi bi-gift me-2"></i>Khuyến mãi</a>
-          <a href="${ROOT}tin-tuc.html"><i class="bi bi-newspaper me-2"></i>Tin tức</a>
-          <a href="${ROOT}yeu-thich.html"><i class="bi bi-heart me-2"></i>Yêu thích</a>
-          <a href="${ROOT}lien-he.html"><i class="bi bi-envelope me-2"></i>Liên hệ</a>
-          <a href="tel:${s.hotline.replace(/\s/g, '')}"><i class="bi bi-telephone me-2"></i>${s.hotline}</a>
-        </div>
-      </div>
-    </div>`;
+    </header>`;
   }
 
   function footer() {
@@ -214,8 +179,6 @@ const Layout = (() => {
 
   function bind() {
     $$('.hd-search').forEach(bindSearch);
-    const mob = $('.hd-search-mobile');
-    $('.js-search-toggle')?.addEventListener('click', () => { mob.hidden = !mob.hidden; if (!mob.hidden) $('input', mob).focus(); });
     $$('.js-logout').forEach(b => b.addEventListener('click', () => Auth.logout()));
     const top = $('.js-top');
     top?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

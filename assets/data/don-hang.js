@@ -1,6 +1,6 @@
 // Đơn hàng mẫu (phục vụ lịch sử đơn của khách và báo cáo doanh thu). Cần nạp sau san-pham.js & nguoi-dung.js.
 (function () {
-  const products = window.SEED_PRODUCTS_ALL || window.SEED_PRODUCTS;
+  const products = window.SEED_PRODUCTS;
   const users = window.SEED_USERS.filter(u => u.role === 'customer' && u.addresses.length);
   const byId = id => products.find(p => p.id === id);
   let seed = 4242;
@@ -33,7 +33,7 @@
       history.push({ status: 'cancelled', at: new Date(t + 3600000).toISOString(), by: user.id, byName: user.name, note: 'Khách đổi ý' });
     }
     const addr = user.addresses[0];
-    const payment = extra.payment || pick(['cod', 'cod', 'bank', 'card']);
+    const payment = extra.payment || pick(['cod', 'cod', 'bank']);
     const d = created;
     const code = 'DH' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + String(n).padStart(3, '0');
     return {
@@ -52,16 +52,16 @@
   const orders = [];
   const [an, binh, cuong] = users;
   // Đơn có chủ đích (khớp với đánh giá "đã mua" và minh họa trạng thái)
-  orders.push(make(1, an, [['p001', 1], ['p083', 1]], 45, 'completed'));
-  orders.push(make(2, an, [['p048', 1]], 50, 'completed', { couponCode: 'WELCOME50', couponDiscount: 50000 }));
-  orders.push(make(3, an, [['p012', 1]], 2, 'shipping', { payment: 'bank' }));
+  orders.push(make(1, an, [['p001', 1], ['p088', 2]], 45, 'completed'));
+  orders.push(make(2, an, [['p049', 1]], 50, 'completed', { couponCode: 'WELCOME50', couponDiscount: 50000 }));
+  orders.push(make(3, an, [['p021', 1]], 2, 'shipping', { payment: 'bank' }));
   orders.push(make(4, an, [['p070', 2], ['p050', 1]], 0.2, 'pending', { note: 'Giao giờ hành chính' }));
-  orders.push(make(5, binh, [['p010', 1], ['p023', 1]], 52, 'completed', { couponCode: 'DONGHO10', couponDiscount: 500000 }));
-  orders.push(make(6, binh, [['p057', 1]], 28, 'completed'));
+  orders.push(make(5, binh, [['p010', 1], ['p026', 1]], 52, 'completed', { couponCode: 'DONGHO10', couponDiscount: 500000 }));
+  orders.push(make(6, binh, [['p061', 1]], 28, 'completed'));
   orders.push(make(7, binh, [['p026', 1]], 1, 'confirmed'));
   orders.push(make(8, cuong, [['p003', 1], ['p066', 1]], 20, 'completed'));
-  orders.push(make(9, cuong, [['p040', 1]], 31, 'completed'));
-  orders.push(make(10, cuong, [['p019', 1]], 5, 'cancelled'));
+  orders.push(make(9, cuong, [['p043', 1]], 31, 'completed'));
+  orders.push(make(10, cuong, [['p027', 1]], 5, 'cancelled'));
 
   // Đơn ngẫu nhiên trải 6 tháng để có số liệu báo cáo
   const pool = products.filter(p => p.price < 30000000).map(p => p.id);
@@ -74,8 +74,7 @@
     orders.push(make(i, pick(users), items, days, status));
   }
   orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  // Cửa hàng không nhận thanh toán thẻ → bỏ các đơn mẫu thẻ (vẫn giữ 'card' ở pick để các đơn còn lại không đổi)
-  window.SEED_ORDERS = orders.filter(o => o.paymentMethod !== 'card');
+  window.SEED_ORDERS = orders;
 
   window.SEED_CONTACTS = [
     { id: 'lh1', name: 'Ngô Bảo Châu', email: 'chau@gmail.com', phone: '0933222111', subject: 'Bảo hành đồng hồ',

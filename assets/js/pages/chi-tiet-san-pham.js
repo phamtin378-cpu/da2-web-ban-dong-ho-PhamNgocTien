@@ -205,14 +205,13 @@
     const u = Auth.user();
     let list = Reviews.forViewer(p.id, u && u.id);
     const counts = {
-      all: list.length, img: list.filter(r => r.images.length).length, verified: list.filter(r => r.verified).length
+      all: list.length, verified: list.filter(r => r.verified).length
     };
-    $('#rvFilters').innerHTML = [['all', `Tất cả (${counts.all})`], ['img', `Có hình ảnh (${counts.img})`], ['verified', `Đã mua hàng (${counts.verified})`]]
+    $('#rvFilters').innerHTML = [['all', `Tất cả (${counts.all})`], ['verified', `Đã mua hàng (${counts.verified})`]]
       .concat([5, 4, 3, 2, 1].map(s => [s, `${s} sao`]))
       .map(([v, l]) => `<button type="button" data-f="${v}" class="${String(rvState.filter) === String(v) ? 'active' : ''}">${l}</button>`).join('');
 
-    if (rvState.filter === 'img') list = list.filter(r => r.images.length);
-    else if (rvState.filter === 'verified') list = list.filter(r => r.verified);
+    if (rvState.filter === 'verified') list = list.filter(r => r.verified);
     else if (typeof rvState.filter === 'number') list = list.filter(r => r.rating === rvState.filter);
     list.sort(rvState.sort === 'helpful'
       ? (a, b) => b.helpful.length - a.helpful.length || b.createdAt.localeCompare(a.createdAt)
@@ -240,7 +239,6 @@
           ${r.title ? `<div class="fw-semibold mt-2">${Utils.escape(r.title)}</div>` : ''}
           <p class="mb-2 mt-1">${Utils.escape(r.content)}</p>
           ${r.tags.length ? `<div class="rv-tags">${r.tags.map(t => `<span>${Utils.escape(t)}</span>`).join('')}</div>` : ''}
-          ${r.images.length ? `<div class="rv-images">${r.images.map(src => `<button type="button" class="js-rv-img"><img src="${src}" alt="Ảnh đánh giá"></button>`).join('')}</div>` : ''}
           <div class="rv-actions">
             ${own ? '<button type="button" class="js-rv-edit"><i class="bi bi-pencil"></i> Sửa</button>' : `
             <button type="button" class="js-rv-helpful${helped ? ' active' : ''}"><i class="bi ${helped ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'}"></i> Hữu ích (${r.helpful.length})</button>
@@ -279,7 +277,6 @@
     const item = e.target.closest('.rv-item');
     if (!item) return;
     const id = item.dataset.id;
-    if (e.target.closest('.js-rv-img')) { openLightbox(e.target.closest('.js-rv-img').querySelector('img').src); return; }
     if (e.target.closest('.js-rv-edit')) { openReviewModal(); return; }
     if (e.target.closest('.js-rv-helpful')) {
       if (!Auth.guard('đánh dấu đánh giá hữu ích')) return;
@@ -297,18 +294,12 @@
   });
 
   /* ---------- Modal viết / sửa đánh giá ---------- */
-  const form = { rating: 0, tags: [], images: [], editing: null };
+  const form = { rating: 0, tags: [], editing: null };
   const modal = () => bootstrap.Modal.getOrCreateInstance('#reviewModal');
 
   function paintStars(n) {
     $$('#starInput button').forEach((b, i) => b.querySelector('i').className = 'bi ' + (i < n ? 'bi-star-fill' : 'bi-star'));
     $('#starLabel').textContent = n ? STAR_LABELS[n - 1] : 'Chọn số sao';
-  }
-  function paintImages() {
-    $$('#rvImages .rv-thumb').forEach(x => x.remove());
-    $('#rvImages').insertAdjacentHTML('afterbegin', form.images.map((src, i) =>
-      `<div class="rv-thumb"><img src="${src}" alt=""><button type="button" data-i="${i}" aria-label="Xóa ảnh"><i class="bi bi-x"></i></button></div>`).join(''));
-    $('.rv-upload-btn').hidden = form.images.length >= 5;
   }
   function paintTags() {
     $('#rvTags').innerHTML = Reviews.TAGS.map(t => `<button type="button" class="${form.tags.includes(t) ? 'active' : ''}" data-tag="${t}">${t}</button>`).join('');
@@ -321,7 +312,6 @@
     form.editing = mine;
     form.rating = mine ? mine.rating : 0;
     form.tags = mine ? mine.tags.slice() : [];
-    form.images = mine ? mine.images.slice() : [];
     $('#reviewModalTitle').textContent = mine ? 'Sửa đánh giá' : 'Viết đánh giá';
     $('#rvTitle').value = mine ? mine.title : '';
     $('#rvContent').value = mine ? mine.content : '';
@@ -329,7 +319,7 @@
     $('#rvDelete').hidden = !mine;
     $('#starError').hidden = true;
     Utils.clearInvalid($('#reviewForm'));
-    paintStars(form.rating); paintTags(); paintImages();
+    paintStars(form.rating); paintTags();
     modal().show();
   }
 
@@ -347,20 +337,6 @@
     paintTags();
   });
   $('#rvContent').addEventListener('input', e => $('#rvContentCount').textContent = e.target.value.length);
-  $('#rvFile').addEventListener('change', async e => {
-    const files = Array.from(e.target.files).slice(0, 5 - form.images.length);
-    if (e.target.files.length > files.length) Utils.toast('Chỉ được tải tối đa 5 ảnh.', 'warning');
-    for (const f of files) {
-      try { form.images.push(await Utils.readImage(f, 800, 0.75)); }
-      catch { Utils.toast(`Không đọc được tệp ${Utils.escape(f.name)}.`, 'error'); }
-    }
-    e.target.value = '';
-    paintImages();
-  });
-  $('#rvImages').addEventListener('click', e => {
-    const b = e.target.closest('.rv-thumb button');
-    if (b) { form.images.splice(+b.dataset.i, 1); paintImages(); }
-  });
   $('#writeReviewBtn').addEventListener('click', openReviewModal);
 
   $('#reviewForm').addEventListener('submit', e => {
@@ -372,7 +348,7 @@
     if (content.value.trim().length < 10) { Utils.setInvalid(content, 'Nội dung tối thiểu 10 ký tự.'); ok = false; }
     if (!ok) return;
     try {
-      const r = Reviews.submit(p.id, { rating: form.rating, title: $('#rvTitle').value, content: content.value, tags: form.tags, images: form.images });
+      const r = Reviews.submit(p.id, { rating: form.rating, title: $('#rvTitle').value, content: content.value, tags: form.tags });
       if (!r.ok) { Utils.toast(r.error, 'error'); return; }
       modal().hide();
       Utils.toast(r.edited ? 'Đã cập nhật đánh giá. Đánh giá sẽ hiển thị lại sau khi được duyệt.' : 'Cảm ơn bạn! Đánh giá đã được gửi và đang chờ duyệt.');

@@ -63,10 +63,10 @@
             <div class="col-lg-5">
               <div class="ib-title">Hình ảnh (tối đa 5)</div>
               <div class="rv-upload mb-1" id="pImages">
-                <label class="rv-upload-btn" for="pFile"><i class="bi bi-image"></i><span>Tải ảnh</span></label>
+                <label class="rv-upload-btn" for="pFile"><i class="bi bi-image"></i><span>Chọn ảnh</span></label>
                 <input type="file" id="pFile" accept="image/*" multiple hidden>
               </div>
-              <div class="small text-muted mb-3">Không có ảnh → hệ thống dùng ảnh minh họa tự sinh theo loại & màu sắc.</div>
+              <div class="small text-muted mb-3">Chép ảnh vào thư mục <code>${Utils.imgDir.product}</code> trước, rồi chọn ảnh từ thư mục đó. Không có ảnh → hiện ảnh "Chưa có ảnh".</div>
               <div class="ib-title">Thông số kỹ thuật</div>
               <div class="small text-muted mb-2" id="specHint">Chọn danh mục để hiện các thông số tương ứng.</div>
               <div class="row g-2" id="specFields"></div>
@@ -133,7 +133,7 @@
   function paintImages() {
     $$('#pImages .rv-thumb').forEach(x => x.remove());
     $('#pImages').insertAdjacentHTML('afterbegin', form.images.map((src, i) =>
-      `<div class="rv-thumb"><img src="${/^(data:|https?:|\/|\.\.\/)/.test(src) ? src : ROOT + src}" alt=""><button type="button" data-i="${i}" aria-label="Xóa ảnh"><i class="bi bi-x"></i></button></div>`).join(''));
+      `<div class="rv-thumb"><img src="${Utils.src(src)}" alt=""><button type="button" data-i="${i}" aria-label="Xóa ảnh"><i class="bi bi-x"></i></button></div>`).join(''));
     $('#pImages .rv-upload-btn').hidden = form.images.length >= 5;
   }
   function openForm(p) {
@@ -163,7 +163,12 @@
   });
   $('#pFile').addEventListener('change', async e => {
     const files = Array.from(e.target.files).slice(0, 5 - form.images.length);
-    for (const f of files) { try { form.images.push(await Utils.readImage(f, 1000, 0.82)); } catch { Utils.toast('Không đọc được ' + Utils.escape(f.name), 'error'); } }
+    for (const f of files) {
+      try {
+        const path = await Utils.pickImage(f, Utils.imgDir.product);
+        if (!form.images.includes(path)) form.images.push(path);
+      } catch (err) { Utils.toast(Utils.escape(err.message), 'error'); }
+    }
     e.target.value = '';
     paintImages();
   });
@@ -197,22 +202,13 @@
       description: $('#pDesc').value.trim(),
       images: form.images, specs
     };
-    try {
-      if (form.id) {
-        DB.update('products', form.id, p => Object.assign({}, p, data, { look: { kind: p.look.kind } }));
-      } else {
-        const ids = DB.all('products').map(p => +p.id.slice(1)).filter(n => !isNaN(n));
-        const sub = $('#pCat').value;
-        // Kiểu ảnh minh họa lấy theo sản phẩm cùng danh mục
-        const sibling = DB.all('products').find(p => p.categoryId === sub);
-        DB.insert('products', Object.assign({
-          id: 'p' + String(Math.max(0, ...ids) + 1).padStart(3, '0'), sold: 0, createdAt: new Date().toISOString(),
-          look: { kind: sibling ? sibling.look.kind : 'wrist' }
-        }, data));
-      }
-    } catch {
-      Utils.toast('Không lưu được – dung lượng ảnh quá lớn. Hãy dùng ít ảnh hơn.', 'error');
-      return;
+    if (form.id) {
+      DB.update('products', form.id, data);
+    } else {
+      const ids = DB.all('products').map(p => +p.id.slice(1)).filter(n => !isNaN(n));
+      DB.insert('products', Object.assign({
+        id: 'p' + String(Math.max(0, ...ids) + 1).padStart(3, '0'), sold: 0, createdAt: new Date().toISOString()
+      }, data));
     }
     Admin.modal('pModal').modal.hide();
     Utils.toast(form.id ? 'Đã cập nhật sản phẩm.' : 'Đã thêm sản phẩm mới.');

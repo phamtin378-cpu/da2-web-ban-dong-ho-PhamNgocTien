@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f4f4f2"/>
+  <circle cx="200" cy="175" r="70" fill="none" stroke="#c9c9c5" stroke-width="10"/>
+  <line x1="200" y1="175" x2="200" y2="130" stroke="#c9c9c5" stroke-width="10" stroke-linecap="round"/>
+  <line x1="200" y1="175" x2="232" y2="190" stroke="#c9c9c5" stroke-width="10" stroke-linecap="round"/>
+  <text x="200" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#9a9a96">Chưa có ảnh</text>
+</svg>

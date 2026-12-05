@@ -23,11 +23,11 @@ Object.assign(Reviews, {
     return DB.all('reviews').filter(r => r.productId === productId && (r.status === 'approved' || (userId && r.userId === userId && r.status === 'pending')));
   },
 
-  submit(productId, { rating, title, content, tags, images }) {
+  submit(productId, { rating, title, content, tags }) {
     const u = Auth.user();
     const existing = Reviews.mine(u.id, productId);
     const now = new Date().toISOString();
-    const data = { rating, title: title.trim(), content: content.trim(), tags, images, status: 'pending', updatedAt: now };
+    const data = { rating, title: title.trim(), content: content.trim(), tags, status: 'pending', updatedAt: now };
     let r;
     if (existing) {
       if (!Reviews.editable(existing)) return { ok: false, error: 'Đã quá thời hạn sửa đánh giá.' };

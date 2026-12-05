@@ -97,31 +97,26 @@ const Utils = {
     fb.textContent = message;
   },
 
-  // Đọc ảnh người dùng chọn, thu nhỏ để tiết kiệm dung lượng localStorage
-  readImage(file, max = 800, quality = 0.8) {
+  // Thư mục chứa ảnh của từng loại dữ liệu (tính từ gốc web)
+  imgDir: { product: 'assets/img/san-pham/', category: 'assets/img/danh-muc/', post: 'assets/img/bai-viet/' },
+
+  // Đường dẫn ảnh trong dữ liệu tính từ gốc web (assets/img/...) → thêm ROOT khi hiển thị ở trang con (admin/)
+  src(path) {
+    return !path || /^(https?:|\/|\.\.\/)/.test(path) ? path : ROOT + path;
+  },
+
+  // Chọn ảnh có sẵn trong thư mục dir. Web tĩnh không ghi được file nên ảnh phải được chép vào thư mục trước;
+  // ở đây chỉ lấy tên file đã chọn, ghép thành đường dẫn và thử tải để chắc chắn file nằm đúng thư mục.
+  pickImage(file, dir) {
     return new Promise((resolve, reject) => {
-      if (!/^image\//.test(file.type)) { reject(new Error('Tệp không phải hình ảnh')); return; }
-      const reader = new FileReader();
-      reader.onerror = reject;
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = reject;
-        img.onload = () => {
-          const scale = Math.min(1, max / Math.max(img.width, img.height));
-          const c = document.createElement('canvas');
-          c.width = Math.round(img.width * scale);
-          c.height = Math.round(img.height * scale);
-          const g = c.getContext('2d');
-          // JPEG không có nền trong suốt → phủ nền trắng để ảnh PNG tách nền không bị nền đen
-          g.fillStyle = '#fff';
-          g.fillRect(0, 0, c.width, c.height);
-          g.imageSmoothingQuality = 'high';
-          g.drawImage(img, 0, 0, c.width, c.height);
-          resolve(c.toDataURL('image/jpeg', quality));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+      if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|avif|gif|svg)$/i.test(file.name)) {
+        reject(new Error(`"${file.name}" không phải tệp hình ảnh.`)); return;
+      }
+      const path = dir + encodeURIComponent(file.name);
+      const img = new Image();
+      img.onload = () => resolve(path);
+      img.onerror = () => reject(new Error(`Không tìm thấy "${file.name}" trong thư mục ${dir}. Hãy chép ảnh vào thư mục này rồi chọn lại.`));
+      img.src = ROOT + path;
     });
   },
 

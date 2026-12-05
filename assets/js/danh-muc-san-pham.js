@@ -1,4 +1,4 @@
-// Danh mục, sản phẩm, khuyến mãi, giá bán, đánh giá, ảnh minh họa và thẻ sản phẩm.
+// Danh mục, sản phẩm, khuyến mãi, giá bán, đánh giá, ảnh và thẻ sản phẩm.
 
 /* ================= DANH MỤC & SẢN PHẨM ================= */
 const Catalog = {
@@ -137,9 +137,6 @@ const Pricing = {
 /* ================= ĐÁNH GIÁ ================= */
 const Reviews = {
   _cache: null,
-  visible(productId) {
-    return DB.all('reviews').filter(r => r.productId === productId && r.status === 'approved');
-  },
   stats(productId) {
     if (!Reviews._cache) {
       Reviews._cache = {};
@@ -161,166 +158,20 @@ const Reviews = {
   }
 };
 
-/* ================= ẢNH MINH HỌA (SVG tự sinh) ================= */
-// Khi product.images trống, sinh ảnh SVG theo loại đồng hồ và màu sắc để giao diện luôn đồng bộ.
-const Img = (() => {
-  const COLORS = {
-    'Đen': '#1c1c1c', 'Trắng': '#f7f7f5', 'Xanh navy': '#1f2d4d', 'Xanh dương': '#2f5d9e', 'Xanh lá': '#2f5a43',
-    'Bạc': '#c9ccd1', 'Vàng': '#cfae5e', 'Vàng hồng': '#d7a596', 'Vàng đồng': '#b08d57', 'Nâu': '#6b4a2f',
-    'Gỗ tự nhiên': '#b07f4f', 'Hồng': '#e7b7c2', 'Xám': '#6f747b', 'Đỏ': '#b3261e'
-  };
-  const hex = name => COLORS[name] || '#2b2b2b';
-  const isDark = c => {
-    const n = parseInt(c.slice(1), 16);
-    return ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) < 140;
-  };
-
-  function hands(cx, cy, r, color) {
-    const at = (deg, len) => {
-      const a = (deg - 90) * Math.PI / 180;
-      return [cx + Math.cos(a) * len, cy + Math.sin(a) * len];
-    };
-    const [hx, hy] = at(-55, r * 0.5), [mx, my] = at(60, r * 0.78), [sx, sy] = at(200, r * 0.85);
-    return `<line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="${color}" stroke-width="${r * 0.07}" stroke-linecap="round"/>
-      <line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="${color}" stroke-width="${r * 0.045}" stroke-linecap="round"/>
-      <line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#c0392b" stroke-width="${Math.max(1, r * 0.015)}"/>
-      <circle cx="${cx}" cy="${cy}" r="${r * 0.05}" fill="${color}"/>`;
-  }
-  function ticks(cx, cy, r, color, n = 12) {
-    let s = '';
-    for (let i = 0; i < n; i++) {
-      const a = i * (360 / n) * Math.PI / 180, major = i % 3 === 0;
-      const r1 = r * (major ? 0.8 : 0.86);
-      s += `<line x1="${cx + Math.sin(a) * r1}" y1="${cy - Math.cos(a) * r1}" x2="${cx + Math.sin(a) * r * 0.93}" y2="${cy - Math.cos(a) * r * 0.93}" stroke="${color}" stroke-width="${r * (major ? 0.045 : 0.022)}" stroke-linecap="round"/>`;
-    }
-    return s;
-  }
-  function face(cx, cy, r, dial) {
-    const ink = isDark(dial) ? '#f2f2f2' : '#1c1c1c';
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${dial}"/>${ticks(cx, cy, r, ink)}${hands(cx, cy, r, ink)}`;
-  }
-
-  function draw(p) {
-    const s = p.specs || {};
-    const dial = hex(s.color);
-    const metal = /Vàng hồng/.test(s.color) ? '#d7a596' : /Vàng/.test(s.color) ? '#cfae5e' : '#cfd2d6';
-    const strap = /Da/.test(s.strap || '') ? (s.color === 'Đen' ? '#222' : '#6b4429')
-      : /Thép|lưới/.test(s.strap || '') ? metal : (s.color === 'Trắng' ? '#e3e3e0' : dial);
-    const wood = /Gỗ|gỗ/.test((s.frame || '') + (s.material || '') + (s.wood || '')) ? (s.color === 'Gỗ tự nhiên' ? '#b07f4f' : '#5e3b22') : '#3a3a3a';
-    const square = /Vuông|Chữ nhật|Bát giác/.test(s.shape || '');
-
-    switch (p.look.kind) {
-      case 'wrist': return `
-        <rect x="165" y="20" width="70" height="140" rx="14" fill="${strap}"/><rect x="165" y="240" width="70" height="140" rx="14" fill="${strap}"/>
-        <rect x="282" y="190" width="14" height="22" rx="3" fill="${metal}"/>
-        ${square ? `<rect x="112" y="112" width="176" height="176" rx="34" fill="${metal}"/><rect x="126" y="126" width="148" height="148" rx="24" fill="${dial}"/>${ticks(200, 200, 74, isDark(dial) ? '#eee' : '#222')}${hands(200, 200, 74, isDark(dial) ? '#eee' : '#222')}`
-          : `<circle cx="200" cy="200" r="90" fill="${metal}"/>${face(200, 200, 76, dial)}`}`;
-      case 'smart': return `
-        <rect x="160" y="20" width="80" height="360" rx="20" fill="${dial === '#f7f7f5' ? '#e4e4e1' : dial}"/>
-        ${square ? `<rect x="118" y="100" width="164" height="200" rx="46" fill="#2a2a2a"/><rect x="132" y="114" width="136" height="172" rx="34" fill="#0d0d0d"/>`
-          : `<circle cx="200" cy="200" r="96" fill="#2a2a2a"/><circle cx="200" cy="200" r="82" fill="#0d0d0d"/>`}
-        <text x="200" y="212" text-anchor="middle" font-family="Arial" font-size="40" font-weight="700" fill="#fff">10:10</text>
-        <circle cx="200" cy="200" r="62" fill="none" stroke="#4ade80" stroke-width="5" stroke-dasharray="250 400" transform="rotate(-90 200 200)"/>
-        <rect x="282" y="160" width="8" height="34" rx="3" fill="#555"/>`;
-      case 'band': return `
-        <rect x="172" y="20" width="56" height="360" rx="26" fill="${dial === '#f7f7f5' ? '#e4e4e1' : dial}"/>
-        <rect x="160" y="120" width="80" height="160" rx="40" fill="#1a1a1a"/><rect x="168" y="132" width="64" height="136" rx="32" fill="#050505"/>
-        <text x="200" y="196" text-anchor="middle" font-family="Arial" font-size="26" font-weight="700" fill="#fff">10</text>
-        <text x="200" y="226" text-anchor="middle" font-family="Arial" font-size="26" font-weight="700" fill="#fff">10</text>
-        <text x="200" y="252" text-anchor="middle" font-family="Arial" font-size="12" fill="#4ade80">♥ 72</text>`;
-      case 'wall': return `
-        <circle cx="200" cy="200" r="160" fill="${/Kim loại/.test(s.frame) ? metal : wood}"/>
-        ${face(200, 200, 142, s.color === 'Gỗ tự nhiên' || s.color === 'Nâu' ? '#f4efe6' : dial)}`;
-      case 'painting': return `
-        <rect x="30" y="90" width="340" height="220" rx="6" fill="#efe7da"/>
-        <rect x="30" y="90" width="110" height="220" fill="${dial}" opacity=".85"/><rect x="145" y="90" width="110" height="220" fill="${dial}" opacity=".6"/><rect x="260" y="90" width="110" height="220" fill="${dial}" opacity=".85"/>
-        <path d="M60 280 C120 180 180 260 240 170 S330 220 350 150" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>
-        <circle cx="200" cy="200" r="58" fill="#fff" opacity=".95"/>${ticks(200, 200, 54, '#222')}${hands(200, 200, 54, '#222')}`;
-      case 'pendulum': return `
-        <rect x="120" y="30" width="160" height="340" rx="24" fill="${wood}"/>
-        <rect x="140" y="190" width="120" height="160" rx="10" fill="#efe7da" opacity=".25"/>
-        <line x1="200" y1="190" x2="200" y2="310" stroke="${metal}" stroke-width="4"/><circle cx="200" cy="315" r="22" fill="#cfae5e"/>
-        ${face(200, 110, 62, '#f4efe6')}`;
-      case 'desk': return `
-        <path d="M110 330 L110 170 Q110 70 200 70 Q290 70 290 170 L290 330 Z" fill="${wood === '#3a3a3a' ? metal : wood}"/>
-        <rect x="95" y="325" width="210" height="26" rx="6" fill="${wood === '#3a3a3a' ? '#a88b53' : '#3e2716'}"/>
-        ${face(200, 185, 66, '#f6f2ea')}`;
-      case 'alarm': return `
-        <circle cx="128" cy="98" r="34" fill="${metal}"/><circle cx="272" cy="98" r="34" fill="${metal}"/>
-        <rect x="190" y="70" width="20" height="30" fill="${metal}"/>
-        <line x1="140" y1="320" x2="118" y2="356" stroke="#333" stroke-width="10" stroke-linecap="round"/><line x1="260" y1="320" x2="282" y2="356" stroke="#333" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="200" cy="215" r="120" fill="${dial === '#f7f7f5' ? '#dadad6' : dial}"/>${face(200, 215, 100, '#fbfbf9')}`;
-      case 'led': return `
-        <rect x="60" y="130" width="280" height="140" rx="20" fill="${s.color === 'Gỗ tự nhiên' ? '#b07f4f' : dial === '#f7f7f5' ? '#ececea' : '#1a1a1a'}"/>
-        <rect x="80" y="150" width="240" height="100" rx="12" fill="#0e0e0e"/>
-        <text x="200" y="222" text-anchor="middle" font-family="Courier New, monospace" font-size="62" font-weight="700" fill="#ff8a3d">10:10</text>`;
-      case 'art': return `
-        <rect x="120" y="320" width="160" height="40" rx="8" fill="${wood}"/>
-        <path d="M80 300 Q200 350 320 300 L300 320 L100 320 Z" fill="${dial}"/>
-        <path d="M200 60 L200 300 M200 70 L300 260 L200 260 Z M200 100 L120 260 L200 260" fill="#f2ede4" stroke="#999" stroke-width="2"/>
-        ${face(200, 200, 44, '#ffffff')}`;
-      case 'hourglass': return `
-        <rect x="120" y="40" width="160" height="22" rx="6" fill="${wood}"/><rect x="120" y="338" width="160" height="22" rx="6" fill="${wood}"/>
-        <rect x="128" y="62" width="10" height="276" fill="${wood}"/><rect x="262" y="62" width="10" height="276" fill="${wood}"/>
-        <path d="M150 62 L250 62 Q250 150 205 200 Q250 250 250 338 L150 338 Q150 250 195 200 Q150 150 150 62 Z" fill="#e9f1f5" stroke="#b9c7cf" stroke-width="3"/>
-        <path d="M170 110 L230 110 Q220 160 200 190 Q180 160 170 110 Z" fill="#d9b36c"/><path d="M160 335 Q200 280 240 335 Z" fill="#d9b36c"/>`;
-      case 'floor': return `
-        <rect x="140" y="20" width="120" height="360" rx="10" fill="${wood}"/>
-        <path d="M130 30 Q200 -6 270 30 L270 46 L130 46 Z" fill="${wood}"/>
-        <rect x="160" y="160" width="80" height="190" rx="6" fill="#efe7da" opacity=".25"/>
-        <line x1="200" y1="160" x2="200" y2="300" stroke="#cfae5e" stroke-width="3"/><circle cx="200" cy="305" r="18" fill="#cfae5e"/>
-        ${face(200, 95, 46, '#f4efe6')}`;
-      case 'pocket': return `
-        <path d="M200 120 C120 40 60 80 70 30" stroke="${metal}" stroke-width="6" fill="none" stroke-dasharray="10 5"/>
-        <circle cx="200" cy="112" r="18" fill="none" stroke="${metal}" stroke-width="8"/><rect x="190" y="124" width="20" height="18" fill="${metal}"/>
-        <circle cx="200" cy="245" r="108" fill="${metal}"/>${face(200, 245, 94, s.color === 'Vàng đồng' ? '#f3ead8' : '#fbfbf9')}`;
-      case 'strap': return `
-        <rect x="110" y="40" width="64" height="320" rx="14" fill="${s.color === 'Bạc' ? metal : dial}"/>
-        <rect x="226" y="40" width="64" height="320" rx="14" fill="${s.color === 'Bạc' ? metal : dial}"/>
-        ${[120, 160, 200, 240].map(y => `<circle cx="258" cy="${y}" r="5" fill="#f4f4f2"/>`).join('')}
-        <rect x="104" y="300" width="76" height="46" rx="8" fill="none" stroke="#bfc3c7" stroke-width="7"/>`;
-      case 'box': return `
-        <path d="M60 170 L340 170 L320 70 L80 70 Z" fill="${dial === '#1c1c1c' ? '#2c2c2c' : wood}"/>
-        <rect x="60" y="170" width="280" height="160" rx="10" fill="${dial === '#1c1c1c' ? '#222' : wood}"/>
-        <rect x="76" y="186" width="248" height="128" rx="6" fill="#efe7da"/>
-        ${[0, 1, 2].map(i => `<rect x="${92 + i * 80}" y="214" width="56" height="70" rx="20" fill="#d8ccb8"/>`).join('')}`;
-      case 'battery': return `
-        <circle cx="150" cy="200" r="80" fill="#cfd2d6"/><circle cx="150" cy="200" r="66" fill="#e3e5e8"/>
-        <text x="150" y="214" text-anchor="middle" font-family="Arial" font-size="38" font-weight="700" fill="#555">+</text>
-        <circle cx="270" cy="230" r="58" fill="#bfc3c7"/><circle cx="270" cy="230" r="46" fill="#dcdee1"/>`;
-      case 'movement': return `
-        <rect x="120" y="120" width="160" height="160" rx="16" fill="#1f1f1f"/>
-        <circle cx="200" cy="200" r="20" fill="#cfae5e"/><circle cx="200" cy="200" r="8" fill="#1f1f1f"/>
-        <line x1="200" y1="200" x2="200" y2="60" stroke="#1c1c1c" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="200" x2="300" y2="150" stroke="#1c1c1c" stroke-width="9" stroke-linecap="round"/>`;
-      default: return face(200, 200, 140, dial);
-    }
-  }
-
-  // Ảnh thật do quản trị viên tải lên (Sản phẩm → Sửa → Tải ảnh); chưa có thì dùng ảnh minh họa tự vẽ
-  // Ảnh có thể là data URL (tải lên) hoặc đường dẫn file trong project (assets/img/san-pham/...) → thêm ROOT cho trang trong admin/
-  const photos = p => (p.images || []).map(s => /^(data:|https?:|\/|\.\.\/)/.test(s) ? s : ROOT + s);
-
-  const cache = {};
-  return {
-    hex,
-    // Số ảnh của sản phẩm (ảnh thật hoặc 3 ảnh minh họa)
-    count: p => photos(p).length || 3,
-    // Ảnh danh mục (Danh mục & thương hiệu → Danh mục → Sửa → Ảnh đại diện)
-    category: id => (Catalog.category(id) || {}).image || null,
-    // variant 0: ảnh chính, 1: ảnh phụ dùng khi rê chuột, 2: cận cảnh
-    product(p, variant = 0) {
-      const ph = photos(p);
-      if (ph.length) return ph[variant] || ph[0];
-      const key = p.id + ':' + variant;
-      if (cache[key]) return cache[key];
-      const bg = ['#f4f4f2', '#ecebe7', '#f0efeb'][variant] || '#f4f4f2';
-      const body = variant === 1 ? `<g transform="rotate(-14 200 200) scale(.92) translate(17 17)">${draw(p)}</g>`
-        : variant === 2 ? `<g transform="translate(-200 -200) scale(2)">${draw(p)}</g>` : draw(p);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/>${body}</svg>`;
-      return (cache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
-    }
-  };
-})();
+/* ================= ẢNH ================= */
+// Ảnh là đường dẫn file trong thư mục assets/img/ (lưu trong dữ liệu). Sản phẩm chưa có ảnh → ảnh "Chưa có ảnh".
+const Img = {
+  NO_PHOTO: 'assets/img/chua-co-anh.svg',
+  // Số ảnh của sản phẩm (ít nhất 1 vì luôn có ảnh thay thế)
+  count: p => Math.max(1, (p.images || []).length),
+  // Ảnh thứ i của sản phẩm; không có ảnh thứ i thì lấy ảnh đầu tiên
+  product(p, i = 0) {
+    const list = p.images || [];
+    return Utils.src(list[i] || list[0] || Img.NO_PHOTO);
+  },
+  // Ảnh đại diện danh mục (Danh mục & thương hiệu → Danh mục → Sửa → Ảnh đại diện)
+  category: id => Utils.src((Catalog.category(id) || {}).image) || null
+};
 
 /* ================= THẺ SẢN PHẨM ================= */
 function productCard(p) {
@@ -338,7 +189,7 @@ function productCard(p) {
   <article class="product-card${out ? ' is-out' : ''}" data-id="${p.id}">
     <a href="${Catalog.url(p)}" class="pc-media" aria-label="${Utils.escape(p.name)}">
       <img src="${Img.product(p)}" alt="${Utils.escape(p.name)}" loading="lazy" class="pc-img">
-      <img src="${Img.product(p, 1)}" alt="" loading="lazy" class="pc-img pc-img-alt" aria-hidden="true">
+      ${Img.count(p) > 1 ? `<img src="${Img.product(p, 1)}" alt="" loading="lazy" class="pc-img pc-img-alt" aria-hidden="true">` : ''}
       <div class="pc-badges">${badges.join('')}</div>
       ${out ? '<span class="pc-out">Hết hàng</span>' : ''}
     </a>
@@ -360,9 +211,9 @@ function productCard(p) {
 }
 
 /* ================= THẺ BÀI VIẾT ================= */
-// Ảnh bìa: ảnh thật nếu có, nếu không lấy ảnh minh họa của sản phẩm liên quan (coverProduct) hoặc một sản phẩm bất kỳ
+// Ảnh bìa: ảnh thật nếu có, nếu không lấy ảnh của sản phẩm liên quan (coverProduct) hoặc một sản phẩm bất kỳ
 function postCover(post) {
-  if (post.image) return post.image;
+  if (post.image) return Utils.src(post.image);
   const pool = Catalog.products();
   const p = (post.coverProduct && Catalog.product(post.coverProduct)) ||
     pool[[...post.id].reduce((s, c) => s + c.charCodeAt(0), 0) % pool.length];

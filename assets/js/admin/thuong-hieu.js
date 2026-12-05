@@ -37,12 +37,12 @@
               <div class="d-flex align-items-center gap-3">
                 <div class="cat-thumb" id="cImg"></div>
                 <div class="d-flex flex-column gap-2">
-                  <label class="btn btn-sm btn-outline-dark mb-0" for="cFile"><i class="bi bi-upload me-1"></i>Tải ảnh</label>
+                  <label class="btn btn-sm btn-outline-dark mb-0" for="cFile"><i class="bi bi-image me-1"></i>Chọn ảnh</label>
                   <input type="file" id="cFile" accept="image/*" hidden>
                   <button type="button" class="btn btn-sm btn-light" id="cNoImg">Bỏ ảnh</button>
                 </div>
               </div>
-              <div class="small text-muted mt-1">Chưa có ảnh → trang chủ tự lấy ảnh sản phẩm bán chạy nhất của danh mục.</div></div>
+              <div class="small text-muted mt-1">Chép ảnh vào thư mục <code>${Utils.imgDir.category}</code> trước, rồi chọn ảnh từ thư mục đó. Chưa có ảnh →trang chủ tự lấy ảnh sản phẩm bán chạy nhất của danh mục.</div></div>
             <div class="col-12 js-parent-only"><div class="form-label">Bộ lọc riêng trên trang danh sách</div>
               <div class="d-flex flex-wrap gap-3" id="cFilters">${Object.entries(FILTER_DEFS).filter(([k]) => !COMMON_FILTERS.includes(k)).map(([k, v]) =>
                 `<div class="form-check"><input class="form-check-input" type="checkbox" value="${k}" id="cf-${k}"><label class="form-check-label small" for="cf-${k}">${v.label}</label></div>`).join('')}</div>
@@ -98,14 +98,14 @@
   /* ---------- Danh mục ---------- */
   let editingCat = null, newChildOf = null, catImage = '';
   function paintCatImg() {
-    $('#cImg').innerHTML = catImage ? `<img src="${catImage}" alt="Ảnh danh mục">` : '<i class="bi bi-image text-muted fs-3"></i>';
+    $('#cImg').innerHTML = catImage ? `<img src="${Utils.src(catImage)}" alt="Ảnh danh mục">` : '<i class="bi bi-image text-muted fs-3"></i>';
     $('#cNoImg').hidden = !catImage;
   }
   $('#cFile').addEventListener('change', async e => {
     const f = e.target.files[0];
     if (!f) return;
-    try { catImage = await Utils.readImage(f, 600, 0.8); paintCatImg(); }
-    catch { Utils.toast('Không đọc được tệp ảnh.', 'error'); }
+    try { catImage = await Utils.pickImage(f, Utils.imgDir.category); paintCatImg(); }
+    catch (err) { Utils.toast(Utils.escape(err.message), 'error'); }
     e.target.value = '';
   });
   $('#cNoImg').addEventListener('click', () => { catImage = ''; paintCatImg(); });
@@ -116,7 +116,7 @@
         const ids = Catalog.expandCategory(p.id);
         return `<div class="cat-block">
           <div class="cat-parent">
-            ${p.image ? `<img src="${p.image}" alt="" class="cat-thumb-sm">` : `<i class="bi ${p.icon} fs-5"></i>`}
+            ${p.image ? `<img src="${Utils.src(p.image)}" alt="" class="cat-thumb-sm">` : `<i class="bi ${p.icon} fs-5"></i>`}
             <div class="flex-grow-1"><div class="fw-semibold">${p.name} <span class="small text-muted fw-normal">(${count(x => ids.includes(x.categoryId))} SP · thứ tự ${p.order})</span></div>
               <div class="small text-muted">Bộ lọc: ${p.filters.map(k => FILTER_DEFS[k].label).join(', ')}</div></div>
             <button class="btn btn-sm btn-outline-dark js-edit-cat" data-id="${p.id}">Sửa</button>

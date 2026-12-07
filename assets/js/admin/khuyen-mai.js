@@ -26,8 +26,8 @@
     </div>`;
 
   const offerText = p => {
-    if (p.type === 'flashsale') return `${p.items.length} sản phẩm<div class="small text-muted">Đã bán ${p.items.reduce((s, i) => s + i.sold, 0)}/${p.items.reduce((s, i) => s + i.quota, 0)} suất</div>`;
-    return `<span class="badge text-bg-dark">${p.code}</span> ${p.discountType === 'percent' ? p.value + '%' : fp(p.value)}<div class="small text-muted">Đơn từ ${fp(p.minOrder || 0)} · đã dùng ${p.used}/${p.usageLimit || '∞'}</div>`;
+    if (p.type === 'flashsale') return `${p.items.length} sản phẩm`;
+    return `<span class="badge text-bg-dark">${p.code}</span> ${p.discountType === 'percent' ? p.value + '%' : fp(p.value)}<div class="small text-muted">Đơn từ ${fp(p.minOrder || 0)}</div>`;
   };
 
   function render() {

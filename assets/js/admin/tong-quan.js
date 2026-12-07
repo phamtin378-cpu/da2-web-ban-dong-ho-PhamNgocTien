@@ -1,4 +1,5 @@
 // Tổng quan: việc cần xử lý (mọi nhân viên) + báo cáo doanh thu (chỉ admin).
+// Không dùng thư viện biểu đồ: mọi số liệu được tính bằng JS (filter/reduce) rồi in ra thẻ và bảng HTML.
 (function () {
   if (!Admin.init('dashboard', 'Tổng quan')) return;
   const root = $('#adminContent');
@@ -54,121 +55,84 @@
 
   if (!Admin.can('report.view')) return;
 
-  /* ================= Báo cáo doanh thu (admin) ================= */
-  const done = orders.filter(o => o.status === 'completed');
+  /* ================= Báo cáo kinh doanh (chỉ admin) ================= */
+  const done = orders.filter(o => o.status === 'completed');   // doanh thu chỉ tính đơn đã hoàn thành
   const now = new Date();
   const monthKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-  const thisM = monthKey(now);
-  const lastM = monthKey(new Date(now.getFullYear(), now.getMonth() - 1, 1));
-  const sumIn = (list, key) => list.filter(o => monthKey(new Date(o.createdAt)) === key).reduce((s, o) => s + o.total, 0);
-  const revThis = sumIn(done, thisM), revLast = sumIn(done, lastM);
-  const change = revLast ? Math.round((revThis - revLast) / revLast * 100) : 0;
-  const totalRev = done.reduce((s, o) => s + o.total, 0);
+  const sumTotal = list => list.reduce((s, o) => s + o.total, 0);
+
+  // 4 chỉ số chính
+  const revThis = sumTotal(done.filter(o => monthKey(new Date(o.createdAt)) === monthKey(now)));
+  const totalRev = sumTotal(done);
   const aov = done.length ? totalRev / done.length : 0;
   const cancelRate = orders.length ? Math.round(orders.filter(o => o.status === 'cancelled').length / orders.length * 100) : 0;
+
+  // Doanh thu 7 ngày gần nhất (mới nhất ở trên)
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now); d.setDate(d.getDate() - i);
+    const list = done.filter(o => new Date(o.createdAt).toDateString() === d.toDateString());
+    days.push({ label: d.toLocaleDateString('vi-VN'), count: list.length, revenue: sumTotal(list) });
+  }
+
+  // Doanh thu 6 tháng gần nhất
+  const months = [];
+  for (let i = 0; i < 6; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const list = done.filter(o => monthKey(new Date(o.createdAt)) === monthKey(d));
+    months.push({ label: `Tháng ${d.getMonth() + 1}/${d.getFullYear()}`, count: list.length, revenue: sumTotal(list) });
+  }
+
+  // Số đơn theo từng trạng thái
+  const statusRows = Object.keys(Orders.STATUS).map(k => ({ key: k, count: orders.filter(o => o.status === k).length }));
+
+  // Top sản phẩm bán chạy: cộng dồn số lượng của từng sản phẩm trong các đơn hoàn thành
+  const byProduct = {};
+  done.forEach(o => o.items.forEach(it => {
+    const bp = byProduct[it.productId] || (byProduct[it.productId] = { name: it.name, qty: 0, revenue: 0 });
+    bp.qty += it.qty;
+    bp.revenue += it.price * it.qty;
+  }));
+  const top = Object.entries(byProduct).sort((a, b) => b[1].qty - a[1].qty).slice(0, 5);
+
+  const revRows = list => list.map(r =>
+    `<tr><td>${r.label}</td><td class="text-end">${r.count}</td><td class="text-end fw-semibold">${fp(r.revenue)}</td></tr>`).join('');
 
   $('#reportArea').innerHTML = `
     <h2 class="admin-h2">Báo cáo kinh doanh <span class="badge text-bg-dark align-middle ms-1">Admin</span></h2>
     <div class="row g-3 mb-4">
-      <div class="col-6 col-xl-3"><div class="kpi static"><i class="bi bi-cash-stack"></i><div><div class="kpi-value">${fp(revThis)}</div>
-        <div class="kpi-label">Doanh thu tháng này ${revLast ? `<span class="${change >= 0 ? 'text-success' : 'text-danger'}">${change >= 0 ? '▲' : '▼'} ${Math.abs(change)}%</span>` : ''}</div></div></div></div>
-      <div class="col-6 col-xl-3"><div class="kpi static"><i class="bi bi-graph-up"></i><div><div class="kpi-value">${fp(totalRev)}</div><div class="kpi-label">Tổng doanh thu (đơn hoàn thành)</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="kpi static"><i class="bi bi-cash-stack"></i><div><div class="kpi-value">${fp(revThis)}</div><div class="kpi-label">Doanh thu tháng này</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="kpi static"><i class="bi bi-wallet2"></i><div><div class="kpi-value">${fp(totalRev)}</div><div class="kpi-label">Tổng doanh thu (đơn hoàn thành)</div></div></div></div>
       <div class="col-6 col-xl-3"><div class="kpi static"><i class="bi bi-basket"></i><div><div class="kpi-value">${fp(aov)}</div><div class="kpi-label">Giá trị đơn trung bình</div></div></div></div>
       <div class="col-6 col-xl-3"><div class="kpi static"><i class="bi bi-x-octagon"></i><div><div class="kpi-value">${cancelRate}%</div><div class="kpi-label">Tỷ lệ hủy đơn</div></div></div></div>
     </div>
     <div class="row g-4 mb-4">
-      <div class="col-xl-8"><div class="panel">
-        <div class="panel-head"><h3 class="admin-h3 mb-0">Doanh thu</h3>
-          <div class="btn-group btn-group-sm" role="group" aria-label="Khoảng thời gian">
-            <button class="btn btn-outline-dark active" data-range="30">30 ngày</button><button class="btn btn-outline-dark" data-range="6m">6 tháng</button></div></div>
-        <div class="chart-box"><canvas id="revChart" aria-label="Biểu đồ doanh thu" role="img"></canvas></div></div></div>
-      <div class="col-xl-4"><div class="panel">
-        <div class="panel-head"><h3 class="admin-h3 mb-0">Doanh thu theo nhóm</h3></div>
-        <div class="chart-box sm"><canvas id="catChart" aria-label="Doanh thu theo nhóm sản phẩm" role="img"></canvas></div></div></div>
-    </div>
-    <div class="row g-4 mb-4">
       <div class="col-xl-7"><div class="panel">
-        <div class="panel-head"><h3 class="admin-h3 mb-0">Top sản phẩm bán chạy</h3></div>
-        <div class="table-responsive"><table class="table admin-table align-middle mb-0"><thead><tr><th>#</th><th>Sản phẩm</th><th class="text-end">SL bán</th><th class="text-end">Doanh thu</th></tr></thead><tbody id="topBody"></tbody></table></div></div></div>
+        <div class="panel-head"><h3 class="admin-h3 mb-0">Thống kê doanh thu gần đây</h3>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Khoảng thời gian">
+            <button class="btn btn-outline-dark active" data-range="day">7 ngày</button><button class="btn btn-outline-dark" data-range="month">6 tháng</button></div></div>
+        <div class="table-responsive"><table class="table admin-table align-middle mb-0">
+          <thead><tr><th>Thời gian</th><th class="text-end">Số đơn</th><th class="text-end">Doanh thu</th></tr></thead>
+          <tbody id="revBody">${revRows(days)}</tbody>
+        </table></div></div></div>
       <div class="col-xl-5"><div class="panel">
-        <div class="panel-head"><h3 class="admin-h3 mb-0">Trạng thái đơn hàng</h3></div>
-        <div class="chart-box sm"><canvas id="statusChart" aria-label="Tỷ lệ trạng thái đơn" role="img"></canvas></div></div></div>
-    </div>`;
+        <div class="panel-head"><h3 class="admin-h3 mb-0">Thống kê trạng thái đơn hàng</h3></div>
+        <table class="table admin-table align-middle mb-0"><tbody>
+          ${statusRows.map(r => `<tr><td>${Orders.badge(r.key)}</td><td class="text-end fw-semibold">${r.count} đơn</td></tr>`).join('')}
+          <tr><td class="fw-semibold">Tổng cộng</td><td class="text-end fw-bold">${orders.length} đơn</td></tr>
+        </tbody></table></div></div>
+    </div>
+    <div class="panel mb-4">
+      <div class="panel-head"><h3 class="admin-h3 mb-0">Top sản phẩm bán chạy</h3></div>
+      <div class="table-responsive"><table class="table admin-table align-middle mb-0">
+        <thead><tr><th>#</th><th>Sản phẩm</th><th class="text-end">SL bán</th><th class="text-end">Doanh thu</th></tr></thead>
+        <tbody>${top.map(([id, x], i) => `<tr><td>${i + 1}</td><td><a href="../chi-tiet-san-pham.html?id=${id}" target="_blank" rel="noopener">${Utils.escape(x.name)}</a></td>
+          <td class="text-end">${x.qty}</td><td class="text-end fw-semibold">${fp(x.revenue)}</td></tr>`).join('') || '<tr><td colspan="4" class="text-muted">Chưa có dữ liệu.</td></tr>'}</tbody>
+      </table></div></div>`;
 
-  if (!window.Chart) { $('#reportArea').insertAdjacentHTML('beforeend', '<div class="alert alert-warning">Không tải được thư viện biểu đồ.</div>'); return; }
-  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-  Chart.defaults.color = '#707070';
-  const money = v => v >= 1e6 ? (v / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tr' : v.toLocaleString('vi-VN');
-
-  // Doanh thu theo ngày / tháng
-  function series(range) {
-    const labels = [], data = [], counts = [];
-    if (range === '30') {
-      for (let i = 29; i >= 0; i--) {
-        const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
-        const key = d.toDateString();
-        const list = done.filter(o => new Date(o.createdAt).toDateString() === key);
-        labels.push(`${d.getDate()}/${d.getMonth() + 1}`);
-        data.push(list.reduce((s, o) => s + o.total, 0)); counts.push(list.length);
-      }
-    } else {
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-        const key = monthKey(d);
-        const list = done.filter(o => monthKey(new Date(o.createdAt)) === key);
-        labels.push(`T${d.getMonth() + 1}/${d.getFullYear()}`);
-        data.push(list.reduce((s, o) => s + o.total, 0)); counts.push(list.length);
-      }
-    }
-    return { labels, data, counts };
-  }
-  let s = series('30');
-  const revChart = new Chart($('#revChart'), {
-    data: {
-      labels: s.labels,
-      datasets: [
-        { type: 'bar', label: 'Doanh thu', data: s.data, backgroundColor: '#111', borderRadius: 6, yAxisID: 'y' },
-        { type: 'line', label: 'Số đơn', data: s.counts, borderColor: '#e65100', backgroundColor: '#e65100', tension: .3, yAxisID: 'y1', pointRadius: 2 }
-      ]
-    },
-    options: {
-      maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => c.dataset.yAxisID === 'y' ? ` Doanh thu: ${fp(c.raw)}` : ` Số đơn: ${c.raw}` } } },
-      scales: { y: { ticks: { callback: money }, grid: { color: '#eee' } }, y1: { position: 'right', grid: { display: false }, ticks: { precision: 0 } }, x: { grid: { display: false } } }
-    }
-  });
+  // Nút chuyển "7 ngày / 6 tháng": chỉ in lại phần thân bảng doanh thu
   $$('[data-range]').forEach(b => b.addEventListener('click', () => {
     $$('[data-range]').forEach(x => x.classList.toggle('active', x === b));
-    s = series(b.dataset.range);
-    revChart.data.labels = s.labels;
-    revChart.data.datasets[0].data = s.data;
-    revChart.data.datasets[1].data = s.counts;
-    revChart.update();
+    $('#revBody').innerHTML = revRows(b.dataset.range === 'day' ? days : months);
   }));
-
-  // Theo nhóm sản phẩm & top sản phẩm (tính theo dòng hàng của đơn hoàn thành)
-  const byCat = {}, byProduct = {};
-  done.forEach(o => o.items.forEach(it => {
-    const p = Catalog.product(it.productId);
-    const parent = p ? Catalog.parentOf(p.categoryId).short || Catalog.parentOf(p.categoryId).name : 'Khác';
-    byCat[parent] = (byCat[parent] || 0) + it.price * it.qty;
-    const bp = byProduct[it.productId] || (byProduct[it.productId] = { name: it.name, qty: 0, revenue: 0 });
-    bp.qty += it.qty; bp.revenue += it.price * it.qty;
-  }));
-  const palette = ['#111111', '#4b4b4b', '#8a8a8a', '#c9a46a', '#e65100', '#2f5d9e', '#c9ccd1'];
-  new Chart($('#catChart'), {
-    type: 'doughnut',
-    data: { labels: Object.keys(byCat), datasets: [{ data: Object.values(byCat), backgroundColor: palette, borderWidth: 0 }] },
-    options: { maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fp(c.raw)}` } } } }
-  });
-  const top = Object.entries(byProduct).sort((a, b) => b[1].revenue - a[1].revenue).slice(0, 8);
-  $('#topBody').innerHTML = top.map(([id, x], i) => `<tr><td>${i + 1}</td><td><a href="../chi-tiet-san-pham.html?id=${id}" target="_blank" rel="noopener">${Utils.escape(x.name)}</a></td>
-    <td class="text-end">${x.qty}</td><td class="text-end fw-semibold">${fp(x.revenue)}</td></tr>`).join('') || '<tr><td colspan="4" class="text-muted">Chưa có dữ liệu.</td></tr>';
-
-  const stCount = Object.keys(Orders.STATUS).map(k => orders.filter(o => o.status === k).length);
-  new Chart($('#statusChart'), {
-    type: 'pie',
-    data: { labels: Object.values(Orders.STATUS).map(s => s.label), datasets: [{ data: stCount, backgroundColor: ['#f5a623', '#2f5d9e', '#7b4dff', '#2e7d32', '#bdbdbd'], borderWidth: 0 }] },
-    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } } }
-  });
 })();

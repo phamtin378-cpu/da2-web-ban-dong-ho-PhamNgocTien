@@ -28,8 +28,6 @@
 
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-.chart-box { position: relative; height: 320px; }
-.chart-box.sm { height: 280px; }
 
 /* KPI */
 .kpi { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; height: 100%; transition: border-color .15s, transform .15s; }

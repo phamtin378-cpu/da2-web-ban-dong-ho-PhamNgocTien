@@ -91,7 +91,7 @@
         <div class="col-md-4"><div class="info-box"><div class="ib-title">Giao đến</div>
           <div class="fw-semibold">${Utils.escape(o.shipping.name)} · ${Utils.escape(o.shipping.phone)}</div>
           <div class="small">${Utils.escape(Address.format(o.shipping))}</div>
-          <div class="small text-muted">${SHIPPING_METHODS[o.shippingMethod].label}</div>
+          <div class="small text-muted">${shippingMethodOf(o).label}</div>
           ${o.note ? `<div class="small mt-1"><i class="bi bi-chat-left-text me-1"></i>${Utils.escape(o.note)}</div>` : ''}</div></div>
         <div class="col-md-4"><div class="info-box"><div class="ib-title">Thanh toán</div>
           <div>${PAYMENT_METHODS[o.paymentMethod].label}${o.card ? ` – ${o.card.brand} •••• ${o.card.last4}` : ''}</div>

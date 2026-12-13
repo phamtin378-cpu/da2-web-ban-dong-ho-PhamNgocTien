@@ -24,13 +24,6 @@
   /* ---------- Đăng nhập ---------- */
   const loginForm = $('#loginForm');
   if (loginForm) {
-    const demo = [['admin@timehouse.vn', 'Admin'], ['trang.staff@timehouse.vn', 'Nhân viên'], ['an@gmail.com', 'Khách hàng']];
-    $('#demoList').innerHTML = demo.map(([e, l]) => `<button type="button" data-email="${e}">${l}: ${e}</button>`).join('');
-    $$('#demoList button').forEach(b => b.addEventListener('click', () => {
-      $('#account').value = b.dataset.email;
-      $('#password').value = '123456';
-    }));
-
     loginForm.addEventListener('submit', e => {
       e.preventDefault();
       Utils.clearInvalid(loginForm);

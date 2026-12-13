@@ -206,7 +206,6 @@
           <li>Hoàn tiền trong 3–7 ngày làm việc qua tài khoản ngân hàng hoặc thẻ đã thanh toán.</li></ul>`],
         ['van-chuyen', 'Vận chuyển', `
           <ul><li>Giao tiêu chuẩn 3–5 ngày làm việc: <strong>miễn phí</strong> cho đơn từ ${fp(S.freeShipThreshold)}, dưới mức này phí ${fp(S.shipFee)}.</li>
-          <li>Giao hỏa tốc 1–2 ngày (nội thành Hà Nội, TP. HCM, Đà Nẵng): phụ phí ${fp(S.expressFee)}.</li>
           <li>Dịch vụ khắc tên: ${fp(S.engraveFee)}/sản phẩm; gói quà kèm thiệp: ${fp(S.giftWrapFee)}/sản phẩm.</li>
           <li>Khách được kiểm tra hàng trước khi thanh toán (với đơn COD).</li></ul>`],
         ['thanh-toan', 'Chính sách thanh toán', `
@@ -244,7 +243,7 @@
           ['Tôi có thể dùng nhiều mã giảm giá cho một đơn không?', 'Mỗi đơn chỉ áp dụng 1 mã giảm giá. Mã được trừ thêm trên giá đã giảm của sản phẩm.'],
           ['Flash sale có giới hạn số lượng không?', 'Có. Mỗi sản phẩm flash sale có số suất giới hạn; khi hết suất hoặc mua vượt số suất còn lại, sản phẩm được tính giá thường.']]],
         ['Vận chuyển', [
-          ['Phí vận chuyển là bao nhiêu?', `Miễn phí giao tiêu chuẩn cho đơn từ ${fp(S.freeShipThreshold)}, dưới mức này phí ${fp(S.shipFee)}. Giao hỏa tốc thêm ${fp(S.expressFee)}.`],
+          ['Phí vận chuyển là bao nhiêu?', `Miễn phí giao tiêu chuẩn cho đơn từ ${fp(S.freeShipThreshold)}, dưới mức này phí ${fp(S.shipFee)}.`],
           ['Tôi có được kiểm tra hàng trước khi nhận không?', 'Có, với đơn COD bạn được mở hộp kiểm tra trước khi thanh toán.']]],
         ['Bảo hành & dịch vụ', [
           ['Thời gian bảo hành bao lâu?', 'Đồng hồ đeo tay và đồng hồ cây bảo hành 5 năm, treo tường 2 năm, thông minh và để bàn 1 năm, phụ kiện 6 tháng.'],

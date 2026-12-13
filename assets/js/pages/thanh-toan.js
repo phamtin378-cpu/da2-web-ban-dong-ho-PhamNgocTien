@@ -10,6 +10,8 @@
   const state = Object.assign({ address: null, payment: 'cod' }, Draft.get());
   // Bản nháp cũ có thể còn lưu phương thức đã ngừng (thẻ) → quay về COD
   if (!PAYMENT_METHODS[state.payment] || PAYMENT_METHODS[state.payment].disabled) state.payment = 'cod';
+  // Bản nháp cũ có thể còn lưu giao hỏa tốc (đã bỏ) → quay về giao tiêu chuẩn
+  if (!SHIPPING_METHODS[state.shippingMethod]) state.shippingMethod = 'standard';
   const addresses = (u.addresses || []).slice().sort((a, b) => b.isDefault - a.isDefault);
   state.address = addresses.length ? addresses[0].id : 'new';
 
@@ -32,9 +34,8 @@
 
   /* ---------- Giao hàng & thanh toán ---------- */
   function renderShip(calc) {
-    const base = calc.subtotal >= S.freeShipThreshold ? 0 : S.shipFee;
+    const fee = calc.shippingFee;
     $('#shipList').innerHTML = Object.entries(SHIPPING_METHODS).map(([k, m]) => {
-      const fee = base + (k === 'express' ? S.expressFee : 0);
       return `<label class="option-card${state.shippingMethod === k ? ' active' : ''}">
         <input class="form-check-input" type="radio" name="ship" value="${k}" ${state.shippingMethod === k ? 'checked' : ''}>
         <div class="flex-grow-1"><div class="fw-semibold">${m.label}</div><div class="small text-muted-2">${m.desc}</div></div>

@@ -48,7 +48,7 @@
           <div class="fw-semibold">${Utils.escape(o.shipping.name)} · ${Utils.escape(o.shipping.phone)}</div>
           <div class="small text-muted-2">${Utils.escape(Address.format(o.shipping))}</div>
           <hr>
-          <div class="small"><span class="text-muted-2">Giao hàng:</span> ${SHIPPING_METHODS[o.shippingMethod].label} (${SHIPPING_METHODS[o.shippingMethod].desc})</div>
+          <div class="small"><span class="text-muted-2">Giao hàng:</span> ${shippingMethodOf(o).label} (${shippingMethodOf(o).desc})</div>
           <div class="small"><span class="text-muted-2">Thanh toán:</span> ${PAYMENT_METHODS[o.paymentMethod].label} – ${Orders.PAYMENT_STATUS[o.paymentStatus]}</div>
           <div class="small"><span class="text-muted-2">Trạng thái:</span> ${Orders.badge(o.status)}</div>
           ${o.note ? `<div class="small mt-1"><span class="text-muted-2">Ghi chú:</span> ${Utils.escape(o.note)}</div>` : ''}

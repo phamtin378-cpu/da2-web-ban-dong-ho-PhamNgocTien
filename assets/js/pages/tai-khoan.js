@@ -174,7 +174,7 @@
         </div></div>
         <div class="col-md-6"><div class="acc-card h-100">
           <div class="summary-title">Giao hàng & thanh toán</div>
-          <div class="small">${SHIPPING_METHODS[o.shippingMethod].label} – ${SHIPPING_METHODS[o.shippingMethod].desc}</div>
+          <div class="small">${shippingMethodOf(o).label} – ${shippingMethodOf(o).desc}</div>
           <div class="small mt-1">${PAYMENT_METHODS[o.paymentMethod].label}${o.card ? ` (${o.card.brand} •••• ${o.card.last4})` : ''}</div>
           <div class="small mt-1">Trạng thái thanh toán: <strong>${Orders.PAYMENT_STATUS[o.paymentStatus]}</strong></div>
         </div></div>

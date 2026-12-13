@@ -13,9 +13,10 @@ const Address = {
 };
 
 const SHIPPING_METHODS = {
-  standard: { label: 'Giao tiêu chuẩn', desc: '3 – 5 ngày làm việc' },
-  express: { label: 'Giao hỏa tốc', desc: '1 – 2 ngày (nội thành Hà Nội, TP. HCM, Đà Nẵng)' }
+  standard: { label: 'Giao tiêu chuẩn', desc: '3 – 5 ngày làm việc' }
 };
+// Đơn cũ có thể lưu phương thức đã bỏ (hỏa tốc) → hiển thị như giao tiêu chuẩn
+const shippingMethodOf = o => SHIPPING_METHODS[o.shippingMethod] || SHIPPING_METHODS.standard;
 const PAYMENT_METHODS = {
   cod: { label: 'Thanh toán khi nhận hàng (COD)', icon: 'bi-cash-coin' },
   bank: { label: 'Chuyển khoản ngân hàng / QR', icon: 'bi-qr-code' },
@@ -71,7 +72,7 @@ const OrderCalc = {
   },
 
   // Tính toàn bộ đơn
-  compute(items, { couponCode = '', shippingMethod = 'standard', userId = null } = {}) {
+  compute(items, { couponCode = '', userId = null } = {}) {
     const S = DB.settings();
     const lines = OrderCalc.lines(items);
     const valid = lines.filter(l => !l.issue);
@@ -87,9 +88,8 @@ const OrderCalc = {
     const services = { engrave, giftWrap };
     const serviceFee = engrave + giftWrap;
 
-    // Phí vận chuyển: miễn phí khi đạt ngưỡng, giao nhanh cộng thêm phụ phí
-    const baseShip = subtotal >= S.freeShipThreshold ? 0 : S.shipFee;
-    const shippingFee = valid.length ? baseShip + (shippingMethod === 'express' ? S.expressFee : 0) : 0;
+    // Phí vận chuyển: miễn phí khi đạt ngưỡng
+    const shippingFee = valid.length && subtotal < S.freeShipThreshold ? S.shipFee : 0;
 
     const coupon = couponCode ? OrderCalc.checkCoupon(couponCode, subtotal, userId) : { ok: false };
     const couponDiscount = coupon.ok ? coupon.discount : 0;

@@ -112,6 +112,15 @@ const Promo = {
     return null;
   },
 
+  // Số suất flash sale khách thực sự còn mua được: không vượt tồn kho hiện tại
+  // (kho có thể giảm sau khi tạo flash sale do khách mua giá thường).
+  // total = đã bán + còn lại, dùng làm mẫu số cho thanh tiến độ.
+  flashLeft(item) {
+    const p = Catalog.product(item.productId);
+    const left = Math.max(0, Math.min(item.quota - item.sold, p ? p.stock : 0));
+    return { left, total: item.sold + left };
+  },
+
   coupon(code) {
     return Promo.all().find(p => p.type === 'coupon' && p.code.toUpperCase() === String(code).trim().toUpperCase()) || null;
   }

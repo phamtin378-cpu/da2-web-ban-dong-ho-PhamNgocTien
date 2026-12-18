@@ -50,10 +50,10 @@ const HOME_BANNERS = [
   $('#flashMore').href = `san-pham.html?promo=${fs.id}`;
   Utils.countdown($('#flashCountdown'), fs.end, () => location.reload());
   $('#flashSlides').innerHTML = items.map(({ i, p }) => {
-    const pct = Math.round(i.sold / i.quota * 100);
-    const left = i.quota - i.sold;
+    const { left, total } = Promo.flashLeft(i);
+    const pct = total ? Math.round(i.sold / total * 100) : 100;
     return `<div class="swiper-slide h-auto">${productCard(p)}
-      <div class="flash-bar mt-2" title="Đã bán ${i.sold}/${i.quota}"><span style="width:${pct}%"></span>
+      <div class="flash-bar mt-2" title="Đã bán ${i.sold}/${total}"><span style="width:${pct}%"></span>
         <em>${left > 0 ? (pct >= 70 ? `Sắp hết – còn ${left}` : `Đã bán ${i.sold}`) : 'Đã bán hết'}</em></div></div>`;
   }).join('');
   new Swiper('.flash-swiper', { slidesPerView: 2, spaceBetween: 16, breakpoints: { 768: { slidesPerView: 3, spaceBetween: 24 }, 1200: { slidesPerView: 4, spaceBetween: 24 } } });

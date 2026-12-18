@@ -145,7 +145,10 @@
         const p = Catalog.product(r.productId);
         const tr = $(`#flashBox tbody tr[data-i="${i}"]`);
         if (!(r.salePrice > 0) || r.salePrice >= (p.salePrice || p.price)) { Utils.setInvalid($('.js-fs-price', tr), 'Thấp hơn giá bán'); ok = false; }
+        // Số suất còn lại (suất − đã bán) không được vượt tồn kho: suất đã bán đã được trừ khỏi kho rồi
+        const maxQuota = (r.sold || 0) + p.stock;
         if (!(r.quota > 0) || r.quota < (r.sold || 0)) { Utils.setInvalid($('.js-fs-quota', tr), '≥ đã bán'); ok = false; }
+        else if (r.quota > maxQuota) { Utils.setInvalid($('.js-fs-quota', tr), p.stock ? `Tối đa ${maxQuota} (kho còn ${p.stock})` : 'Hết hàng'); ok = false; }
       });
       data.items = flashRows.map(r => ({ productId: r.productId, salePrice: r.salePrice, quota: r.quota, sold: r.sold || 0 }));
     }
@@ -169,7 +172,7 @@
         readFlashRows();
         const used = new Set(flashRows.map(r => r.productId));
         const p = Catalog.products().find(x => !used.has(x.id));
-        flashRows.push({ productId: p.id, salePrice: Math.round((p.salePrice || p.price) * 0.8 / 1000) * 1000, quota: 10, sold: 0 });
+        flashRows.push({ productId: p.id, salePrice: Math.round((p.salePrice || p.price) * 0.8 / 1000) * 1000, quota: Math.max(1, Math.min(10, p.stock)), sold: 0 });
         $('#flashBox').innerHTML = flashTable();
       } else if (e.target.closest('.js-fs-del')) {
         readFlashRows();

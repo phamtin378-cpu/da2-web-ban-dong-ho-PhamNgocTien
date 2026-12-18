@@ -43,6 +43,7 @@
     const pr = Pricing.get(p);
     const rv = Reviews.stats(p.id);
     const out = p.stock <= 0;
+    const flash = pr.source === 'flash' ? Promo.flashLeft(pr.flash) : null; // suất còn mua được (không vượt kho)
     const wrist = ['deo-tay', 'bo-tui'].includes(parent.id);
     const keys = Catalog.filtersFor(p.categoryId).filter(k => p.specs[k] !== undefined).slice(0, 4);
     const liked = Wishlist.has(p.id);
@@ -70,7 +71,7 @@
       <div class="pd-price${pr.source === 'flash' ? ' is-flash' : ''}">
         <span class="price-now">${Utils.formatPrice(pr.price)}</span>
         ${pr.percent ? `<span class="price-old">${Utils.formatPrice(pr.original)}</span><span class="badge-tag tag-sale">-${pr.percent}%</span>` : ''}
-        ${pr.source === 'flash' ? `<div class="flash-bar mt-2 w-100"><span style="width:${Math.round(pr.flash.sold / pr.flash.quota * 100)}%"></span><em>Còn ${pr.flash.quota - pr.flash.sold}/${pr.flash.quota} suất</em></div>` : ''}
+        ${flash ? `<div class="flash-bar mt-2 w-100"><span style="width:${flash.total ? Math.round(pr.flash.sold / flash.total * 100) : 100}%"></span><em>${flash.left ? `Còn ${flash.left}/${flash.total} suất` : 'Đã bán hết suất'}</em></div>` : ''}
       </div>
 
       <div class="pd-stock ${out ? 'out' : p.stock <= 5 ? 'low' : ''}">

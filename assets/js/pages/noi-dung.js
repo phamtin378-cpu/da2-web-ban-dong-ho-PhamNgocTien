@@ -251,7 +251,7 @@
           ['Đồng hồ cơ chạy nhanh/chậm có phải lỗi không?', 'Đồng hồ cơ có sai số tự nhiên khoảng ±10–30 giây/ngày tùy bộ máy. Nếu sai số lớn hơn, hãy mang đến showroom để kiểm tra miễn phí.']]],
         ['Tài khoản & đánh giá', [
           ['Khi nào đánh giá của tôi được hiển thị?', 'Đánh giá được kiểm duyệt trước khi hiển thị, thường trong vòng 24 giờ. Bạn có thể sửa đánh giá trong 30 ngày.'],
-          ['Huy hiệu "Đã mua hàng" là gì?', 'Huy hiệu xuất hiện khi bạn đã có đơn hàng hoàn thành chứa sản phẩm đó, giúp người mua khác tin tưởng hơn.'],
+          ['Ai được viết đánh giá sản phẩm?', 'Chỉ khách đã mua và nhận hàng (đơn hàng ở trạng thái Hoàn thành) mới được đánh giá sản phẩm đó, vì vậy mọi đánh giá đều mang huy hiệu "Đã mua hàng". Bạn có thể vào Tài khoản → Đánh giá để xem các sản phẩm đang chờ bạn đánh giá.'],
           ['Tôi quên mật khẩu thì làm sao?', 'Tại trang Đăng nhập, bấm "Quên mật khẩu?" và nhập email đã đăng ký để nhận liên kết đặt lại.']]]
       ];
       function render(q = '') {

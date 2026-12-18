@@ -23,8 +23,14 @@ Object.assign(Reviews, {
     return DB.all('reviews').filter(r => r.productId === productId && (r.status === 'approved' || (userId && r.userId === userId && r.status === 'pending')));
   },
 
+  // Được viết đánh giá không: chỉ khách đã nhận hàng (đơn Hoàn thành chứa sản phẩm)
+  canReview(userId, productId) {
+    return !!userId && Reviews.hasPurchased(userId, productId);
+  },
+
   submit(productId, { rating, title, content, tags }) {
     const u = Auth.user();
+    if (!Reviews.canReview(u && u.id, productId)) return { ok: false, error: 'Chỉ khách đã mua và nhận sản phẩm này mới được đánh giá.' };
     const existing = Reviews.mine(u.id, productId);
     const now = new Date().toISOString();
     const data = { rating, title: title.trim(), content: content.trim(), tags, status: 'pending', updatedAt: now };
@@ -35,7 +41,7 @@ Object.assign(Reviews, {
     } else {
       r = DB.insert('reviews', Object.assign({
         id: Utils.uid('rv'), productId, userId: u.id, userName: u.name,
-        verified: Reviews.hasPurchased(u.id, productId), createdAt: now, reply: null, helpful: [], reports: []
+        verified: true, createdAt: now, reply: null, helpful: [], reports: []
       }, data));
     }
     Reviews.invalidate();

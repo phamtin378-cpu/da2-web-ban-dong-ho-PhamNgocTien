@@ -195,24 +195,25 @@
     } else if (mine) {
       btn.innerHTML = '<i class="bi bi-pencil me-1"></i>Sửa đánh giá';
       $('#rvCta').textContent = mine.status === 'pending' ? 'Đánh giá của bạn đang chờ duyệt.' : 'Cảm ơn bạn đã đánh giá!';
+    } else if (u && !Reviews.canReview(u.id, p.id)) {
+      // Đã đăng nhập nhưng chưa nhận sản phẩm này → không được đánh giá
+      btn.innerHTML = '<i class="bi bi-lock me-1"></i>Viết đánh giá';
+      btn.disabled = true;
+      $('#rvCta').textContent = 'Chỉ khách đã mua và nhận sản phẩm này mới được đánh giá.';
     } else {
       btn.innerHTML = '<i class="bi bi-pencil-square me-1"></i>Viết đánh giá';
-      $('#rvCta').textContent = 'Chia sẻ trải nghiệm của bạn về sản phẩm';
+      $('#rvCta').textContent = u ? 'Chia sẻ trải nghiệm của bạn về sản phẩm' : 'Đăng nhập và mua sản phẩm để viết đánh giá';
     }
   }
 
   function renderReviewList() {
     const u = Auth.user();
     let list = Reviews.forViewer(p.id, u && u.id);
-    const counts = {
-      all: list.length, verified: list.filter(r => r.verified).length
-    };
-    $('#rvFilters').innerHTML = [['all', `Tất cả (${counts.all})`], ['verified', `Đã mua hàng (${counts.verified})`]]
+    $('#rvFilters').innerHTML = [['all', `Tất cả (${list.length})`]]
       .concat([5, 4, 3, 2, 1].map(s => [s, `${s} sao`]))
       .map(([v, l]) => `<button type="button" data-f="${v}" class="${String(rvState.filter) === String(v) ? 'active' : ''}">${l}</button>`).join('');
 
-    if (rvState.filter === 'verified') list = list.filter(r => r.verified);
-    else if (typeof rvState.filter === 'number') list = list.filter(r => r.rating === rvState.filter);
+    if (typeof rvState.filter === 'number') list = list.filter(r => r.rating === rvState.filter);
     list.sort(rvState.sort === 'helpful'
       ? (a, b) => b.helpful.length - a.helpful.length || b.createdAt.localeCompare(a.createdAt)
       : (a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -308,6 +309,7 @@
   function openReviewModal() {
     if (!Auth.guard('viết đánh giá')) return;
     const mine = Reviews.mine(Auth.user().id, p.id);
+    if (!Reviews.canReview(Auth.user().id, p.id)) { Utils.toast('Chỉ khách đã mua và nhận sản phẩm này mới được đánh giá.', 'warning'); return; }
     if (mine && !Reviews.editable(mine)) { Utils.toast('Đã quá thời hạn sửa đánh giá.', 'warning'); return; }
     form.editing = mine;
     form.rating = mine ? mine.rating : 0;

@@ -76,11 +76,19 @@
   orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   window.SEED_ORDERS = orders;
 
+  // Liên hệ do khách hàng đã đăng nhập gửi (userId).
+  // reply = phản hồi của cửa hàng, khách xem tại Tài khoản → Liên hệ của tôi.
+  const daysAgo = d => new Date(Date.now() - d * 86400000).toISOString();
   window.SEED_CONTACTS = [
-    { id: 'lh1', name: 'Ngô Bảo Châu', email: 'chau@gmail.com', phone: '0933222111', subject: 'Bảo hành đồng hồ',
-      message: 'Đồng hồ Citizen mua năm ngoái bị chạy chậm, tôi muốn mang đến bảo hành thì cần mang theo gì?', status: 'new', createdAt: new Date(Date.now() - 86400000).toISOString(), reply: null },
-    { id: 'lh2', name: 'Mai Anh', email: 'maianh@gmail.com', phone: '0944555666', subject: 'Hợp tác quà tặng doanh nghiệp',
-      message: 'Công ty mình cần đặt 50 đồng hồ treo tường in logo, shop báo giá giúp mình.', status: 'done', createdAt: new Date(Date.now() - 5 * 86400000).toISOString(),
-      reply: { byName: 'Nguyễn Thu Trang', content: 'Đã gửi báo giá qua email cho chị.', at: new Date(Date.now() - 4 * 86400000).toISOString() } }
+    { id: 'lh1', userId: 'u-c3', name: 'Hoàng Gia Cường', email: 'cuong@gmail.com', phone: '0977111222', subject: 'Bảo hành / sửa chữa', productId: 'p021',
+      message: 'Đồng hồ Citizen mua ở shop bị chạy chậm khoảng 1 phút mỗi ngày, tôi muốn mang đến bảo hành thì cần mang theo gì?', status: 'new', createdAt: daysAgo(1), reply: null },
+    { id: 'lh2', userId: 'u-c2', name: 'Phạm Thị Bình', email: 'binh@gmail.com', phone: '0987654321', subject: 'Hợp tác / quà tặng doanh nghiệp', productId: null,
+      message: 'Công ty mình cần đặt 50 đồng hồ treo tường in logo làm quà tri ân khách hàng, shop báo giá giúp mình.', status: 'done', createdAt: daysAgo(5),
+      reply: { byName: 'Nguyễn Thu Trang', content: 'Dạ shop đã gửi báo giá chi tiết qua email binh@gmail.com. Đơn từ 50 chiếc được giảm 15% và miễn phí in logo ạ.', at: daysAgo(4) } },
+    { id: 'lh3', userId: 'u-c1', name: 'Trần Văn An', email: 'an@gmail.com', phone: '0912345678', subject: 'Tư vấn sản phẩm', productId: 'p021',
+      message: 'Mình muốn mua Citizen Eco-Drive tặng mẹ, cổ tay khoảng 14cm thì đeo có vừa không? Shop có cắt dây kim loại giúp không?', status: 'done', createdAt: daysAgo(6),
+      reply: { byName: 'Nguyễn Thu Trang', content: 'Dạ mặt 30mm rất vừa cổ tay 14cm ạ. Shop cắt dây miễn phí trước khi giao, anh chỉ cần ghi số đo cổ tay vào phần ghi chú khi đặt hàng nhé.', at: daysAgo(5) } },
+    { id: 'lh4', userId: 'u-c1', name: 'Trần Văn An', email: 'an@gmail.com', phone: '0912345678', subject: 'Đơn hàng & giao hàng', productId: null,
+      message: 'Shop có giao hàng vào thứ Bảy, Chủ nhật không ạ?', status: 'processing', createdAt: daysAgo(0.2), reply: null }
   ];
 })();

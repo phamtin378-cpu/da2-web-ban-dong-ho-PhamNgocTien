@@ -58,7 +58,7 @@
           <input class="form-check-input mt-1 js-sel" type="checkbox" ${rv.selected.has(r.id) ? 'checked' : ''} aria-label="Chọn">
           <div class="flex-grow-1 min-w-0">
             <div class="d-flex flex-wrap gap-2 align-items-center">
-              <strong>${Utils.escape(r.userName)}</strong>${r.verified ? '<span class="rv-verified"><i class="bi bi-patch-check-fill"></i> Đã mua</span>' : ''}
+              <strong>${Utils.escape(r.userName)}</strong>
               ${Reviews.stars(r.rating)} <span class="small text-muted">${Utils.formatDate(r.createdAt, true)}</span>
               <span class="badge ${r.status === 'approved' ? 'text-bg-success' : r.status === 'pending' ? 'text-bg-warning' : 'text-bg-secondary'}">${Reviews.STATUS_LABEL[r.status]}</span>
               ${r.reports.length ? `<span class="badge text-bg-danger"><i class="bi bi-flag-fill"></i> ${r.reports.length} báo cáo</span>` : ''}

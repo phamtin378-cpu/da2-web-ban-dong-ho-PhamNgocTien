@@ -2,7 +2,7 @@
 // Lần đầu (hoặc khi đổi SEED_VERSION) dữ liệu mẫu trong assets/data/*.js được nạp vào localStorage.
 const DB = (() => {
   const PREFIX = 'th_';
-  const SEED_VERSION = '2.0.3';
+  const SEED_VERSION = '2.0.7';
 
   // Tên collection → biến dữ liệu mẫu
   const SEEDS = {

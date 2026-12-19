@@ -1,4 +1,4 @@
-// Trang tài khoản khách hàng. Điều hướng bằng hash: #profile, #orders, #orders/<mã>, #reviews, #coupons, #addresses, #password
+// Trang tài khoản khách hàng. Điều hướng bằng hash: #profile, #orders, #orders/<mã>, #reviews, #contacts, #coupons, #addresses, #password
 (function () {
   if (!Auth.requireLogin()) return;
   if (!Auth.is('customer')) { location.replace('admin/tong-quan.html'); return; }
@@ -20,7 +20,11 @@
     $('#navOrders').textContent = active || '';
     const pending = toReview().length;
     $('#navReviews').textContent = pending || '';
+    $('#navContacts').textContent = myContacts().filter(c => c.status !== 'done').length || '';
   }
+
+  // Liên hệ khách đã gửi (chỉ khách đã đăng nhập mới gửi được liên hệ)
+  const myContacts = () => DB.all('contacts').filter(c => c.userId === me().id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   // Sản phẩm trong đơn Hoàn thành mà khách chưa đánh giá
   function toReview() {
@@ -279,6 +283,34 @@
     $$('.order-tabs button').forEach(b => b.addEventListener('click', () => { reviewTab = b.dataset.t; renderReviews(); }));
   }
 
+  /* ================= Liên hệ của tôi ================= */
+  const CONTACT_STATUS = { new: ['Đã gửi', 'text-bg-secondary'], processing: ['Đang xử lý', 'text-bg-warning'], done: ['Đã phản hồi', 'text-bg-success'] };
+  function renderContacts() {
+    const list = myContacts();
+    view.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h1 class="acc-title mb-0">Liên hệ của tôi</h1>
+        <a href="lien-he.html" class="btn btn-dark btn-sm"><i class="bi bi-plus-lg me-1"></i>Gửi yêu cầu mới</a>
+      </div>
+      <div class="d-grid gap-3 mt-3">
+      ${list.length ? list.map(c => {
+        const p = c.productId && Catalog.product(c.productId);
+        const [label, badge] = CONTACT_STATUS[c.status];
+        return `<div class="acc-card">
+          <div class="d-flex justify-content-between gap-2 flex-wrap">
+            <strong>${Utils.escape(c.subject || 'Liên hệ')}</strong><span class="badge ${badge}">${label}</span></div>
+          <div class="small text-muted-2 mt-1">Gửi lúc ${Utils.formatDate(c.createdAt, true)}${p ? ` · Sản phẩm: <a href="${Catalog.url(p)}">${Utils.escape(p.name)}</a>` : ''}</div>
+          <p class="mb-0 mt-2" style="white-space:pre-wrap">${Utils.escape(c.message)}</p>
+          ${c.reply
+            ? `<div class="rv-reply"><div class="fw-semibold small"><i class="bi bi-shop me-1"></i>Phản hồi từ TIMEHOUSE <span class="text-muted-2 fw-normal">· ${Utils.formatDate(c.reply.at, true)}</span></div>
+                <div class="mt-1" style="white-space:pre-wrap">${Utils.escape(c.reply.content)}</div></div>`
+            : '<div class="small text-muted-2 mt-2"><i class="bi bi-hourglass-split me-1"></i>TIMEHOUSE sẽ phản hồi trong vòng 24 giờ làm việc.</div>'}
+        </div>`;
+      }).join('') : `<div class="empty-state"><i class="bi bi-chat-left-text"></i>Bạn chưa gửi yêu cầu liên hệ nào.
+        <div class="mt-3"><a href="lien-he.html" class="btn btn-dark">Gửi liên hệ</a></div></div>`}
+      </div>`;
+  }
+
   /* ================= Ví mã giảm giá ================= */
   function renderCoupons() {
     const u = me();
@@ -447,7 +479,7 @@
     const [tab, sub] = (location.hash.slice(1) || 'profile').split('/');
     $$('#accNav a[data-tab]').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
     renderSide();
-    const pages = { profile: renderProfile, orders: () => sub ? renderOrderDetail(sub) : renderOrders(), reviews: renderReviews, coupons: renderCoupons, addresses: renderAddresses, password: renderPassword };
+    const pages = { profile: renderProfile, orders: () => sub ? renderOrderDetail(sub) : renderOrders(), reviews: renderReviews, contacts: renderContacts, coupons: renderCoupons, addresses: renderAddresses, password: renderPassword };
     (pages[tab] || renderProfile)();
     document.title = ($('.acc-title') ? $('.acc-title').textContent : 'Tài khoản') + ' | TIMEHOUSE';
     window.scrollTo({ top: 0 });

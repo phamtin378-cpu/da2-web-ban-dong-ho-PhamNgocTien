@@ -6,11 +6,6 @@ window.SEED_SETTINGS = {
   email: 'cskh@timehouse.vn',
   address: '125 Nguyễn Trãi, Thanh Xuân, Hà Nội',
   workingHours: '8:30 – 21:30 (cả Chủ nhật)',
-  zalo: 'https://zalo.me/19006868',
-  messenger: 'https://m.me/timehouse.vn',
-  facebook: 'https://facebook.com',
-  instagram: 'https://instagram.com',
-  youtube: 'https://youtube.com',
   // Phí & dịch vụ (VNĐ)
   freeShipThreshold: 500000,
   shipFee: 30000,

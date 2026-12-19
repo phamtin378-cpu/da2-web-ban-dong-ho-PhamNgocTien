@@ -21,6 +21,7 @@ const Layout = (() => {
         <li><a class="dropdown-item" href="${ROOT}tai-khoan.html"><i class="bi bi-person me-2"></i>Tài khoản của tôi</a></li>
         <li><a class="dropdown-item" href="${ROOT}tai-khoan.html#orders"><i class="bi bi-receipt me-2"></i>Đơn hàng</a></li>
         <li><a class="dropdown-item" href="${ROOT}tai-khoan.html#reviews"><i class="bi bi-star me-2"></i>Đánh giá của tôi</a></li>
+        <li><a class="dropdown-item" href="${ROOT}tai-khoan.html#contacts"><i class="bi bi-chat-left-text me-2"></i>Liên hệ của tôi</a></li>
         <li><a class="dropdown-item" href="${ROOT}tai-khoan.html#coupons"><i class="bi bi-ticket-perforated me-2"></i>Ví mã giảm giá</a></li>`}
         <li><hr class="dropdown-divider"></li>
         <li><button class="dropdown-item js-logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</button></li>
@@ -195,7 +196,6 @@ const Layout = (() => {
       if (f) f.outerHTML = footer();
       if (title) document.title = `${title} | ${S().storeName}`;
       bind();
-    },
-    updateBadges
+    }
   };
 })();

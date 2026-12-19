@@ -37,7 +37,7 @@
 - **Đánh giá & nhận xét**: sao, thẻ nhanh, "Đã mua hàng", hữu ích, báo cáo vi phạm, phản hồi của cửa hàng, hỏi đáp
 - Giỏ hàng: khắc tên, gói quà, mã giảm giá
 - Thanh toán: sổ địa chỉ (34 tỉnh/thành, 2 cấp), COD / chuyển khoản QR 
-- Tài khoản: hồ sơ, đơn hàng (dòng thời gian, hủy đơn, mua lại), đánh giá của tôi, ví mã giảm giá, sổ địa chỉ, đổi mật khẩu
+- Tài khoản: hồ sơ, đơn hàng (dòng thời gian, hủy đơn, mua lại), đánh giá của tôi, liên hệ của tôi (xem trạng thái và phản hồi của cửa hàng), ví mã giảm giá, sổ địa chỉ, đổi mật khẩu
 - Danh sách yêu thích
 - Trang nội dung: khuyến mãi, tin tức, giới thiệu, liên hệ (kèm danh sách showroom), chính sách, FAQ
 
@@ -62,6 +62,7 @@
 - Phí ship: 30.000₫, miễn phí từ 500.000₫.
 - Trạng thái đơn: Chờ xác nhận → Đã xác nhận → Đang giao → Hoàn thành / Đã hủy. Khách chỉ hủy khi "Chờ xác nhận"; hủy đơn hoàn kho và lượt dùng mã.
 - Chỉ khách đã mua và nhận hàng (đơn Hoàn thành chứa sản phẩm) mới được đánh giá sản phẩm đó.
+- Liên hệ: chỉ khách đã đăng nhập mới gửi được; khách theo dõi trạng thái và phản hồi tại Tài khoản → Liên hệ của tôi. Nhân viên phải nhập phản hồi gửi khách khi đánh dấu đã xử lý.
 - Đánh giá mới chờ duyệt; bị báo cáo ≥ 3 lần tự ẩn chờ duyệt lại; sửa trong 30 ngày.
 
 ## Cấu trúc thư mục

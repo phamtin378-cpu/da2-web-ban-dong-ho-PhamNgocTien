@@ -155,8 +155,16 @@
           <li><i class="bi bi-shop"></i><div><div class="fw-semibold small">${Utils.escape(s.name)}</div>
             <div class="small">${Utils.escape(s.address)}</div><div class="small text-muted-2">${s.phone}</div></div></li>`).join('')}</ul>`;
 
+      // Chỉ khách hàng đã đăng nhập mới gửi được liên hệ (người chưa đăng nhập chỉ xem thông tin liên hệ)
       const u = Auth.user();
-      if (u) { $('#ctName').value = u.name; $('#ctPhone').value = u.phone; $('#ctEmail').value = u.email; }
+      const isCustomer = !!u && u.role === 'customer';
+      const fillUser = () => { if (isCustomer) { $('#ctName').value = u.name; $('#ctPhone').value = u.phone; $('#ctEmail').value = u.email; } };
+      fillUser();
+      if (!isCustomer) {
+        $('#contactForm button[type="submit"]').insertAdjacentHTML('beforebegin', `<div class="small text-muted-2 mt-3"><i class="bi bi-info-circle me-1"></i>${u
+          ? 'Tài khoản nội bộ không gửi được yêu cầu liên hệ.'
+          : `Vui lòng <a href="${Auth.loginUrl()}" class="fw-semibold text-decoration-underline">đăng nhập</a> để gửi yêu cầu và theo dõi phản hồi.`}</div>`);
+      }
       const product = Catalog.product(Utils.param('product'));
       if (product) {
         $('#contactProduct').innerHTML = `<div class="mini-product mb-3 bg-soft p-2 rounded-3"><img src="${Img.product(product)}" alt="">
@@ -166,6 +174,7 @@
       }
       $('#contactForm').addEventListener('submit', e => {
         e.preventDefault();
+        if (!Auth.guard('gửi yêu cầu liên hệ')) return;
         Utils.clearInvalid(e.target);
         let ok = true;
         const fail = (id, m) => { Utils.setInvalid($('#' + id), m); ok = false; };
@@ -175,14 +184,20 @@
         if ($('#ctMessage').value.trim().length < 10) fail('ctMessage', 'Nội dung tối thiểu 10 ký tự.');
         if (!ok) return;
         DB.insert('contacts', {
-          id: Utils.uid('lh'), userId: u ? u.id : null, name: $('#ctName').value.trim(), phone: $('#ctPhone').value.trim(),
+          id: Utils.uid('lh'), userId: u.id, name: $('#ctName').value.trim(), phone: $('#ctPhone').value.trim(),
           email: $('#ctEmail').value.trim(), subject: $('#ctSubject').value, productId: product ? product.id : null,
           message: $('#ctMessage').value.trim(), status: 'new', createdAt: new Date().toISOString(), reply: null
         });
         e.target.reset();
+        fillUser();
         $('#contactProduct').innerHTML = '';
-        if (window.Swal) Swal.fire({ icon: 'success', title: 'Đã gửi yêu cầu!', text: 'TIMEHOUSE sẽ liên hệ với bạn trong vòng 24 giờ làm việc.', confirmButtonText: 'Đóng', buttonsStyling: false, customClass: { confirmButton: 'btn btn-dark' } });
-        else Utils.toast('Đã gửi yêu cầu! Chúng tôi sẽ liên hệ trong 24 giờ làm việc.');
+        const text = 'TIMEHOUSE sẽ phản hồi trong vòng 24 giờ làm việc. Bạn theo dõi tại Tài khoản → Liên hệ của tôi.';
+        if (window.Swal) Swal.fire({
+          icon: 'success', title: 'Đã gửi yêu cầu!', text, buttonsStyling: false,
+          showCancelButton: true, confirmButtonText: 'Xem liên hệ của tôi', cancelButtonText: 'Đóng',
+          customClass: { confirmButton: 'btn btn-dark mx-1', cancelButton: 'btn btn-outline-dark mx-1' }
+        }).then(r => { if (r.isConfirmed) location.href = 'tai-khoan.html#contacts'; });
+        else Utils.toast('Đã gửi yêu cầu! ' + text);
       });
     },
 

@@ -1,4 +1,4 @@
-// Xử lý liên hệ từ form "Liên hệ": tiếp nhận, ghi chú phản hồi, đánh dấu hoàn tất.
+// Xử lý liên hệ khách hàng gửi từ trang "Liên hệ": tiếp nhận, phản hồi khách (hiện ở Tài khoản → Liên hệ của tôi), đánh dấu hoàn tất.
 (function () {
   if (!Admin.init('contacts', 'Liên hệ')) return;
   const STATUS = { new: ['Mới', 'text-bg-danger'], processing: ['Đang xử lý', 'text-bg-warning'], done: ['Đã xử lý', 'text-bg-success'] };
@@ -45,23 +45,30 @@
       <div class="row g-3">
         <div class="col-md-6"><div class="info-box"><div class="ib-title">Người gửi</div><div class="fw-semibold">${Utils.escape(c.name)}</div>
           <div class="small"><a href="tel:${c.phone}">${Utils.escape(c.phone)}</a>${c.email ? ` · <a href="mailto:${Utils.escape(c.email)}">${Utils.escape(c.email)}</a>` : ''}</div>
-          <div class="small text-muted">${Utils.formatDate(c.createdAt, true)}${c.userId ? ' · khách có tài khoản' : ''}</div></div></div>
+          <div class="small text-muted">${Utils.formatDate(c.createdAt, true)}</div></div></div>
         <div class="col-md-6"><div class="info-box"><div class="ib-title">Chủ đề</div><div>${Utils.escape(c.subject || '—')}</div>
           ${p ? `<div class="small mt-1">Sản phẩm: <a href="../chi-tiet-san-pham.html?id=${p.id}" target="_blank" rel="noopener">${Utils.escape(p.name)}</a> (tồn kho: ${p.stock})</div>` : ''}</div></div>
       </div>
       <div class="ib-title mt-3">Nội dung</div><div class="bg-soft rounded-3 p-3" style="white-space:pre-wrap">${Utils.escape(c.message)}</div>
-      ${c.reply ? `<div class="small text-muted mt-2">Ghi chú gần nhất bởi ${Utils.escape(c.reply.byName)} · ${Utils.formatDate(c.reply.at, true)}</div>` : ''}
-      <label class="form-label mt-3" for="ctNote">Ghi chú xử lý / nội dung đã phản hồi khách</label>
-      <textarea class="form-control" id="ctNote" rows="3" maxlength="600">${Utils.escape(c.reply ? c.reply.content : '')}</textarea>`;
+      <label class="form-label mt-3" for="ctReply">Phản hồi gửi khách <span class="small text-muted fw-normal">(khách xem tại Tài khoản → Liên hệ của tôi)</span></label>
+      <textarea class="form-control" id="ctReply" rows="3" maxlength="600">${Utils.escape(c.reply ? c.reply.content : '')}</textarea>
+      ${c.reply ? `<div class="small text-muted mt-1">Đã phản hồi bởi ${Utils.escape(c.reply.byName)} · ${Utils.formatDate(c.reply.at, true)}</div>` : ''}`;
     if (c.status === 'new') { DB.update('contacts', c.id, { status: 'processing' }); render(); Admin.refreshBadges(); }
     Admin.modal('ctModal').modal.show();
   }
   $('#ctForm').addEventListener('click', e => {
     const b = e.target.closest('.js-save');
     if (!b) return;
-    const note = $('#ctNote').value.trim();
-    if (b.dataset.to === 'done' && note.length < 5) { Utils.setInvalid($('#ctNote'), 'Ghi lại nội dung đã phản hồi khách trước khi hoàn tất.'); return; }
-    DB.update('contacts', current.id, { status: b.dataset.to, reply: note ? { byName: Admin.user().name, content: note, at: new Date().toISOString() } : current.reply });
+    Utils.clearInvalid($('#ctForm'));
+    const replyText = $('#ctReply').value.trim();
+    // Hoàn tất thì phải có phản hồi để khách đọc trong Tài khoản → Liên hệ của tôi
+    if (b.dataset.to === 'done' && replyText.length < 5) { Utils.setInvalid($('#ctReply'), 'Nhập phản hồi gửi khách trước khi hoàn tất.'); return; }
+    // Chỉ ghi người & thời gian mới khi nội dung thay đổi
+    const stamp = (old, text) => !text ? null : old && old.content === text ? old : { byName: Admin.user().name, content: text, at: new Date().toISOString() };
+    DB.update('contacts', current.id, {
+      status: b.dataset.to,
+      reply: stamp(current.reply, replyText)
+    });
     Admin.modal('ctModal').modal.hide();
     Utils.toast('Đã cập nhật liên hệ.');
     render(); Admin.refreshBadges();

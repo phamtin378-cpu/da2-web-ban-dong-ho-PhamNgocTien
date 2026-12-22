@@ -20,10 +20,25 @@
     <aside class="admin-side" id="adminSide"></aside>
     <div class="admin-main">
       <header class="admin-top" id="adminTop"></header>
-      <main class="admin-content" id="adminContent"></main>
+      <main class="admin-content" id="adminContent">
+        <div class="panel">
+          <div class="filter-bar"><div class="chip-tabs" id="stTabs"></div>
+            <input type="search" class="form-control ms-auto" id="fQ" style="max-width:260px" placeholder="Tên, SĐT, nội dung…" aria-label="Tìm liên hệ"></div>
+          <div class="table-responsive"><table class="table admin-table align-middle">
+            <thead><tr><th>Người gửi</th><th>Chủ đề</th><th>Nội dung</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+        </div>
+      </main>
     </div>
   </div>
-  <div id="adminModals"></div>
+  <div id="adminModals">
+    <div class="modal fade" id="ctModal" tabindex="-1" aria-labelledby="ctTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+      <form id="ctForm" novalidate class="d-contents">
+        <div class="modal-header"><h5 class="modal-title" id="ctTitle">Chi tiết liên hệ</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body" id="ctBody"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Đóng</button>
+          <button type="button" class="btn btn-outline-dark js-save" data-to="processing">Lưu – đang xử lý</button><button type="button" class="btn btn-dark js-save" data-to="done">Lưu – đã xử lý</button></div>
+      </form></div></div></div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

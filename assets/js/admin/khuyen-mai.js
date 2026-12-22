@@ -8,22 +8,8 @@
   let editing = null;      // id đang sửa
   let flashRows = [];      // dòng sản phẩm flash sale trong form
 
-  $('#adminContent').innerHTML = `
-    ${canEdit ? '' : '<div class="alert alert-light border small"><i class="bi bi-eye me-1"></i>Bạn đang xem với quyền <strong>Nhân viên</strong> – chỉ Admin được tạo và chỉnh sửa khuyến mãi.</div>'}
-    <div class="panel">
-      <div class="status-tabs" id="typeTabs"></div>
-      <div class="filter-bar">
-        <div class="position-relative flex-grow-1" style="min-width:220px"><i class="bi bi-search fb-icon"></i>
-          <input type="search" class="form-control ps-5" id="fQ" placeholder="Tên chương trình, mã giảm giá…" aria-label="Tìm khuyến mãi"></div>
-        <select class="form-select" id="fStatus" style="max-width:180px" aria-label="Trạng thái"><option value="">Mọi trạng thái</option>
-          ${Object.entries(Promo.STATUS_LABEL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
-        ${canEdit ? `<div class="dropdown"><button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-plus-lg me-1"></i>Tạo chương trình</button>
-          <ul class="dropdown-menu dropdown-menu-end">${Object.entries(Promo.TYPE_LABEL).map(([k, v]) => `<li><button class="dropdown-item js-new" data-type="${k}">${v}</button></li>`).join('')}</ul></div>` : ''}
-      </div>
-      <div class="table-responsive"><table class="table admin-table align-middle">
-        <thead><tr><th>Chương trình</th><th>Loại</th><th>Ưu đãi</th><th>Thời gian</th><th>Trạng thái</th><th class="text-center">Bật</th><th></th></tr></thead>
-        <tbody id="tbody"></tbody></table></div>
-    </div>`;
+  if (canEdit) $('#adminContent > .alert').remove();
+  else $('#adminContent .dropdown').remove();
 
   const offerText = p => {
     if (p.type === 'flashsale') return `${p.items.length} sản phẩm`;

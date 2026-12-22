@@ -6,24 +6,7 @@
   const canLock = Admin.can('customer.lock');
   const state = { q: '', status: '', sort: 'spent', page: 1 };
 
-  $('#adminContent').innerHTML = `
-    ${canLock ? '' : '<div class="alert alert-light border small"><i class="bi bi-eye me-1"></i>Quyền Nhân viên: chỉ xem thông tin khách hàng.</div>'}
-    <div class="panel">
-      <div class="filter-bar">
-        <div class="position-relative flex-grow-1" style="min-width:220px"><i class="bi bi-search fb-icon"></i>
-          <input type="search" class="form-control ps-5" id="fQ" placeholder="Tên, email, số điện thoại…" aria-label="Tìm khách hàng"></div>
-        <select class="form-select" id="fStatus" style="max-width:170px" aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option value="active">Đang hoạt động</option><option value="locked">Đã khóa</option></select>
-        <select class="form-select" id="fSort" style="max-width:190px" aria-label="Sắp xếp"><option value="spent">Chi tiêu cao nhất</option><option value="orders">Nhiều đơn nhất</option><option value="newest">Mới đăng ký</option></select>
-      </div>
-      <div class="table-responsive"><table class="table admin-table align-middle">
-        <thead><tr><th>Khách hàng</th><th>Liên hệ</th><th class="text-center">Đơn hàng</th><th class="text-end">Đã chi tiêu</th><th>Ngày đăng ký</th><th>Trạng thái</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
-      <div id="pager"></div>
-    </div>`;
-  $('#adminModals').innerHTML = `
-    <div class="modal fade" id="cuModal" tabindex="-1" aria-labelledby="cuTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
-      <div class="modal-header"><h5 class="modal-title" id="cuTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
-      <div class="modal-body" id="cuBody"></div>
-    </div></div></div>`;
+  if (canLock) $('#adminContent > .alert').remove();
 
   function stats(u) {
     const orders = Orders.byUser(u.id);

@@ -15,68 +15,13 @@
       : `<option value="${p.id}" ${p.id === selected ? 'selected' : ''}>${p.name}</option>${Catalog.children(p.id).map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>— ${c.name}</option>`).join('')}`).join('');
   const brandOptions = (selected = '') => Catalog.brands().map(b => `<option value="${b.id}" ${b.id === selected ? 'selected' : ''}>${Utils.escape(b.name)}</option>`).join('');
 
-  $('#adminContent').innerHTML = `
-    <div class="panel">
-      <div class="filter-bar">
-        <div class="position-relative flex-grow-1" style="min-width:220px"><i class="bi bi-search fb-icon"></i>
-          <input type="search" class="form-control ps-5" id="fQ" placeholder="Tên, mã SKU…" aria-label="Tìm sản phẩm"></div>
-        <select class="form-select" id="fCat" aria-label="Danh mục" style="max-width:220px"><option value="">Mọi danh mục</option>${catOptions()}</select>
-        <select class="form-select" id="fBrand" aria-label="Thương hiệu" style="max-width:180px"><option value="">Mọi thương hiệu</option>${brandOptions()}</select>
-        <select class="form-select" id="fStock" aria-label="Tồn kho" style="max-width:160px">
-          <option value="">Mọi tồn kho</option><option value="in">Còn hàng</option><option value="low">Sắp hết / hết (≤ ${LOW})</option><option value="out">Hết hàng</option></select>
-        <select class="form-select" id="fStatus" aria-label="Trạng thái" style="max-width:150px"><option value="">Mọi trạng thái</option><option value="active">Đang bán</option><option value="hidden">Đang ẩn</option></select>
-        <select class="form-select" id="fSort" aria-label="Sắp xếp" style="max-width:170px">
-          <option value="newest">Mới nhất</option><option value="name">Tên A–Z</option><option value="stock">Tồn kho tăng</option><option value="sold">Bán chạy</option><option value="price">Giá tăng</option></select>
-        <button class="btn btn-dark" id="addBtn"><i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm</button>
-      </div>
-      <div class="table-responsive"><table class="table admin-table align-middle">
-        <thead><tr><th>Sản phẩm</th><th>Danh mục</th><th class="text-end">Giá bán</th><th class="text-center" style="width:120px">Tồn kho</th><th class="text-center">Đã bán</th><th class="text-center">Hiển thị</th><th></th></tr></thead>
-        <tbody id="tbody"></tbody></table></div>
-      <div id="pager"></div>
-    </div>`;
+  $('#fCat').insertAdjacentHTML('beforeend', catOptions());
+  $('#fBrand').insertAdjacentHTML('beforeend', brandOptions());
   $('#fStock').value = state.stock;
   $('#fStatus').value = state.status;
 
-  $('#adminModals').innerHTML = `
-    <div class="modal fade" id="pModal" tabindex="-1" aria-labelledby="pmTitle" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
-        <form id="pForm" novalidate class="d-contents">
-        <div class="modal-header"><h5 class="modal-title" id="pmTitle">Thêm sản phẩm</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
-        <div class="modal-body">
-          <div class="row g-4">
-            <div class="col-lg-7">
-              <div class="row g-3">
-                <div class="col-12"><label class="form-label" for="pName">Tên sản phẩm *</label><input class="form-control" id="pName" maxlength="120"></div>
-                <div class="col-md-4"><label class="form-label" for="pSku">Mã SKU *</label><input class="form-control text-uppercase" id="pSku" maxlength="20"></div>
-                <div class="col-md-4"><label class="form-label" for="pCat">Danh mục *</label><select class="form-select" id="pCat"><option value="">-- Chọn --</option>${catOptions('', true)}</select></div>
-                <div class="col-md-4"><label class="form-label" for="pBrand">Thương hiệu *</label><select class="form-select" id="pBrand"><option value="">-- Chọn --</option>${brandOptions()}</select></div>
-                <div class="col-md-4"><label class="form-label" for="pPrice">Giá gốc (₫) *</label><input type="number" class="form-control" id="pPrice" min="0" step="1000"></div>
-                <div class="col-md-4"><label class="form-label" for="pSale">Giá bán thường (₫)</label><input type="number" class="form-control" id="pSale" min="0" step="1000" placeholder="Bỏ trống nếu không giảm"></div>
-                <div class="col-md-4"><label class="form-label" for="pStock">Tồn kho *</label><input type="number" class="form-control" id="pStock" min="0" step="1"></div>
-                <div class="col-md-4"><label class="form-label" for="pWarranty">Bảo hành (tháng)</label><input type="number" class="form-control" id="pWarranty" min="0" step="1"></div>
-                <div class="col-md-8 d-flex flex-wrap gap-4 align-items-end pb-2">
-                  <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="pActive"><label class="form-check-label" for="pActive">Đang bán</label></div>
-                </div>
-                <div class="col-12"><label class="form-label" for="pDesc">Mô tả</label><textarea class="form-control" id="pDesc" rows="4" maxlength="2000"></textarea></div>
-              </div>
-            </div>
-            <div class="col-lg-5">
-              <div class="ib-title">Hình ảnh (tối đa 5)</div>
-              <div class="rv-upload mb-1" id="pImages">
-                <label class="rv-upload-btn" for="pFile"><i class="bi bi-image"></i><span>Chọn ảnh</span></label>
-                <input type="file" id="pFile" accept="image/*" multiple hidden>
-              </div>
-              <div class="small text-muted mb-3">Chép ảnh vào thư mục <code>${Utils.imgDir.product}</code> trước, rồi chọn ảnh từ thư mục đó. Không có ảnh → hiện ảnh "Chưa có ảnh".</div>
-              <div class="ib-title">Thông số kỹ thuật</div>
-              <div class="small text-muted mb-2" id="specHint">Chọn danh mục để hiện các thông số tương ứng.</div>
-              <div class="row g-2" id="specFields"></div>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer"><button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-dark">Lưu sản phẩm</button></div>
-        </form>
-      </div></div>
-    </div>`;
+  $('#pCat').insertAdjacentHTML('beforeend', catOptions('', true));
+  $('#pBrand').insertAdjacentHTML('beforeend', brandOptions());
 
   /* ---------- Bảng ---------- */
   function filtered() {

@@ -20,7 +20,23 @@
     <aside class="admin-side" id="adminSide"></aside>
     <div class="admin-main">
       <header class="admin-top" id="adminTop"></header>
-      <main class="admin-content" id="adminContent"></main>
+      <main class="admin-content" id="adminContent">
+        <div class="alert alert-light border small"><i class="bi bi-eye me-1"></i>Bạn đang xem với quyền <strong>Nhân viên</strong> – chỉ Admin được tạo và chỉnh sửa khuyến mãi.</div>
+        <div class="panel">
+          <div class="status-tabs" id="typeTabs"></div>
+          <div class="filter-bar">
+            <div class="position-relative flex-grow-1" style="min-width:220px"><i class="bi bi-search fb-icon"></i>
+              <input type="search" class="form-control ps-5" id="fQ" placeholder="Tên chương trình, mã giảm giá…" aria-label="Tìm khuyến mãi"></div>
+            <select class="form-select" id="fStatus" style="max-width:180px" aria-label="Trạng thái"><option value="">Mọi trạng thái</option>
+              <option value="upcoming">Sắp diễn ra</option><option value="running">Đang diễn ra</option><option value="ended">Đã kết thúc</option><option value="paused">Tạm dừng</option></select>
+            <div class="dropdown"><button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-plus-lg me-1"></i>Tạo chương trình</button>
+              <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item js-new" data-type="flashsale">Flash sale</button></li><li><button class="dropdown-item js-new" data-type="coupon">Mã giảm giá</button></li></ul></div>
+          </div>
+          <div class="table-responsive"><table class="table admin-table align-middle">
+            <thead><tr><th>Chương trình</th><th>Loại</th><th>Ưu đãi</th><th>Thời gian</th><th>Trạng thái</th><th class="text-center">Bật</th><th></th></tr></thead>
+            <tbody id="tbody"></tbody></table></div>
+        </div>
+      </main>
     </div>
   </div>
   <div id="adminModals"></div>

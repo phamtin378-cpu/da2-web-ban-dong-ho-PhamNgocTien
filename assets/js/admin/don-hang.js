@@ -8,34 +8,7 @@
   const NEXT = { pending: ['confirmed', 'cancelled'], confirmed: ['shipping', 'cancelled'], shipping: ['completed'], completed: [], cancelled: [] };
   const NEXT_LABEL = { confirmed: 'Xác nhận đơn', shipping: 'Bàn giao vận chuyển', completed: 'Hoàn thành', cancelled: 'Hủy đơn' };
 
-  $('#adminContent').innerHTML = `
-    <div class="panel">
-      <div class="status-tabs" id="stTabs"></div>
-      <div class="filter-bar">
-        <div class="position-relative flex-grow-1" style="min-width:220px"><i class="bi bi-search fb-icon"></i>
-          <input type="search" class="form-control ps-5" id="fQ" placeholder="Mã đơn, tên, SĐT khách…" aria-label="Tìm đơn"></div>
-        <select class="form-select" id="fPay" aria-label="Thanh toán" style="max-width:220px">
-          <option value="">Mọi thanh toán</option><option value="unpaid">Chưa thanh toán</option><option value="paid">Đã thanh toán</option>
-          <option value="bank-unpaid">Chuyển khoản chưa thanh toán</option>
-          ${Object.entries(PAYMENT_METHODS).map(([k, v]) => `<option value="m:${k}">${v.label.split(' (')[0]}</option>`).join('')}
-        </select>
-        <input type="date" class="form-control" id="fFrom" aria-label="Từ ngày" style="max-width:160px">
-        <input type="date" class="form-control" id="fTo" aria-label="Đến ngày" style="max-width:160px">
-      </div>
-      <div class="table-responsive"><table class="table admin-table align-middle">
-        <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Khách hàng</th><th class="text-center">SL</th><th class="text-end">Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th></th></tr></thead>
-        <tbody id="tbody"></tbody></table></div>
-      <div id="pager"></div>
-    </div>`;
 
-  $('#adminModals').innerHTML = `
-    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="omTitle" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
-        <div class="modal-header"><h5 class="modal-title" id="omTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
-        <div class="modal-body" id="omBody"></div>
-        <div class="modal-footer" id="omFoot"></div>
-      </div></div>
-    </div>`;
   $('#fPay').value = state.pay;
 
   function filtered() {

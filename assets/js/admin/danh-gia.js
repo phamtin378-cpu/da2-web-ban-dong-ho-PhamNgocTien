@@ -7,22 +7,6 @@
   const qa = { status: 'open', q: '' };
   let replyTarget = null;
 
-  $('#adminContent').innerHTML = `
-    <div class="panel">
-      <div class="status-tabs mb-3"><button type="button" data-tab="reviews">Đánh giá sản phẩm</button><button type="button" data-tab="qa">Hỏi đáp</button></div>
-      <div id="tabBody"></div>
-    </div>`;
-  $('#adminModals').innerHTML = `
-    <div class="modal fade" id="replyModal" tabindex="-1" aria-labelledby="rpTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-      <form id="replyForm" novalidate class="d-contents">
-        <div class="modal-header"><h5 class="modal-title" id="rpTitle">Phản hồi</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
-        <div class="modal-body"><div class="bg-soft rounded-3 p-3 small mb-3" id="rpQuote"></div>
-          <label class="form-label" for="rpText">Nội dung phản hồi (hiển thị công khai với tên “TIMEHOUSE”)</label>
-          <textarea class="form-control" id="rpText" rows="4" maxlength="600"></textarea>
-          <div class="d-flex flex-wrap gap-1 mt-2" id="rpTemplates"></div></div>
-        <div class="modal-footer"><button type="button" class="btn btn-outline-danger me-auto" id="rpDelete">Xóa phản hồi</button>
-          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Hủy</button><button class="btn btn-dark" type="submit">Gửi phản hồi</button></div>
-      </form></div></div></div>`;
   const TEMPLATES = ['Cảm ơn bạn đã tin tưởng TIMEHOUSE!', 'TIMEHOUSE xin lỗi về trải nghiệm chưa tốt, nhân viên sẽ liên hệ hỗ trợ bạn ngay ạ.', 'Bạn vui lòng liên hệ hotline 1900 6868 để được hỗ trợ nhanh nhất ạ.'];
   $('#rpTemplates').innerHTML = TEMPLATES.map(t => `<button type="button" class="btn btn-sm btn-light js-tpl">${t.slice(0, 32)}…</button>`).join('');
 

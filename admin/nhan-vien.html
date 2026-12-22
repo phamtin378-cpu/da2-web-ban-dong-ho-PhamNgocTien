@@ -20,10 +20,32 @@
     <aside class="admin-side" id="adminSide"></aside>
     <div class="admin-main">
       <header class="admin-top" id="adminTop"></header>
-      <main class="admin-content" id="adminContent"></main>
+      <main class="admin-content" id="adminContent">
+        <div class="panel">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="small text-muted">Phân quyền: <strong>Admin</strong> toàn quyền · <strong>Nhân viên</strong> xử lý đơn, sản phẩm, bài viết, đánh giá, liên hệ; chỉ xem khuyến mãi & khách hàng.</div>
+            <button class="btn btn-dark" id="addBtn"><i class="bi bi-plus-lg me-1"></i>Thêm nhân viên</button>
+          </div>
+          <div class="table-responsive"><table class="table admin-table align-middle">
+            <thead><tr><th>Nhân viên</th><th>Liên hệ</th><th>Vai trò</th><th class="text-center">Đơn đã xử lý</th><th>Trạng thái</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+        </div>
+      </main>
     </div>
   </div>
-  <div id="adminModals"></div>
+  <div id="adminModals">
+    <div class="modal fade" id="stModal" tabindex="-1" aria-labelledby="stTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <form id="stForm" novalidate class="d-contents">
+        <div class="modal-header"><h5 class="modal-title" id="stTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body"><div class="row g-3">
+          <div class="col-12"><label class="form-label" for="sName">Họ tên *</label><input class="form-control" id="sName" maxlength="60"></div>
+          <div class="col-md-6"><label class="form-label" for="sEmail">Email đăng nhập *</label><input type="email" class="form-control" id="sEmail"></div>
+          <div class="col-md-6"><label class="form-label" for="sPhone">Số điện thoại *</label><input type="tel" class="form-control" id="sPhone"></div>
+          <div class="col-md-6"><label class="form-label" for="sRole">Vai trò</label><select class="form-select" id="sRole"><option value="staff">Nhân viên</option><option value="admin">Quản trị viên</option></select></div>
+          <div class="col-md-6"><label class="form-label" for="sPass">Mật khẩu <span class="small text-muted" id="sPassHint">*</span></label><input type="text" class="form-control" id="sPass" autocomplete="new-password"></div>
+        </div></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Hủy</button><button class="btn btn-dark" type="submit">Lưu</button></div>
+      </form></div></div></div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

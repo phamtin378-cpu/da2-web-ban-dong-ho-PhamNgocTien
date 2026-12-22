@@ -4,53 +4,9 @@
   let tab = location.hash === '#categories' ? 'categories' : 'brands';
   const count = (fn) => Catalog.products(true).filter(fn).length;
 
-  $('#adminContent').innerHTML = `
-    <div class="panel">
-      <div class="status-tabs mb-3">
-        <button type="button" data-tab="brands">Thương hiệu</button>
-        <button type="button" data-tab="categories">Danh mục</button>
-      </div>
-      <div id="tabBody"></div>
-    </div>`;
-  $('#adminModals').innerHTML = `
-    <div class="modal fade" id="bModal" tabindex="-1" aria-labelledby="bmTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-      <form id="bForm" novalidate class="d-contents">
-        <div class="modal-header"><h5 class="modal-title" id="bmTitle">Thương hiệu</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
-        <div class="modal-body">
-          <div class="mb-3"><label class="form-label" for="bName">Tên thương hiệu *</label><input class="form-control" id="bName" maxlength="40"></div>
-          <div class="mb-3"><label class="form-label" for="bCountry">Quốc gia *</label><input class="form-control" id="bCountry" maxlength="40" list="countryList">
-            <datalist id="countryList">${[...new Set(Catalog.brands().map(b => b.country))].map(c => `<option value="${c}">`).join('')}</datalist></div>
-          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="bFeatured"><label class="form-check-label" for="bFeatured">Hiển thị ở "Thương hiệu nổi bật"</label></div>
-        </div>
-        <div class="modal-footer"><button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Hủy</button><button class="btn btn-dark" type="submit">Lưu</button></div>
-      </form></div></div></div>
-    <div class="modal fade" id="cModal" tabindex="-1" aria-labelledby="cmTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
-      <form id="cForm" novalidate class="d-contents">
-        <div class="modal-header"><h5 class="modal-title" id="cmTitle">Danh mục</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-md-8"><label class="form-label" for="cName">Tên danh mục *</label><input class="form-control" id="cName" maxlength="60"></div>
-            <div class="col-md-4"><label class="form-label" for="cOrder">Thứ tự</label><input type="number" class="form-control" id="cOrder" min="1"></div>
-            <div class="col-12 js-parent-only"><label class="form-label" for="cShort">Tên ngắn (menu)</label><input class="form-control" id="cShort" maxlength="30"></div>
-            <div class="col-12 js-parent-only"><label class="form-label" for="cDesc">Mô tả</label><textarea class="form-control" id="cDesc" rows="2" maxlength="200"></textarea></div>
-            <div class="col-12 js-parent-only"><div class="form-label">Ảnh đại diện <span class="small text-muted fw-normal">(hiện ở "Mua sắm theo danh mục" trên trang chủ – nên dùng ảnh vuông)</span></div>
-              <div class="d-flex align-items-center gap-3">
-                <div class="cat-thumb" id="cImg"></div>
-                <div class="d-flex flex-column gap-2">
-                  <label class="btn btn-sm btn-outline-dark mb-0" for="cFile"><i class="bi bi-image me-1"></i>Chọn ảnh</label>
-                  <input type="file" id="cFile" accept="image/*" hidden>
-                  <button type="button" class="btn btn-sm btn-light" id="cNoImg">Bỏ ảnh</button>
-                </div>
-              </div>
-              <div class="small text-muted mt-1">Chép ảnh vào thư mục <code>${Utils.imgDir.category}</code> trước, rồi chọn ảnh từ thư mục đó. Chưa có ảnh →trang chủ tự lấy ảnh sản phẩm bán chạy nhất của danh mục.</div></div>
-            <div class="col-12 js-parent-only"><div class="form-label">Bộ lọc riêng trên trang danh sách</div>
-              <div class="d-flex flex-wrap gap-3" id="cFilters">${Object.entries(FILTER_DEFS).filter(([k]) => !COMMON_FILTERS.includes(k)).map(([k, v]) =>
-                `<div class="form-check"><input class="form-check-input" type="checkbox" value="${k}" id="cf-${k}"><label class="form-check-label small" for="cf-${k}">${v.label}</label></div>`).join('')}</div>
-              <div class="small text-muted mt-1">Luôn có sẵn: ${COMMON_FILTERS.map(k => FILTER_DEFS[k].label).join(', ')}, thương hiệu, giá, đánh giá.</div></div>
-          </div>
-        </div>
-        <div class="modal-footer"><button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Hủy</button><button class="btn btn-dark" type="submit">Lưu</button></div>
-      </form></div></div></div>`;
+  $('#countryList').insertAdjacentHTML('beforeend', [...new Set(Catalog.brands().map(b => b.country))].map(c => `<option value="${c}">`).join(''));
+  $('#cFilters').insertAdjacentHTML('beforeend', Object.entries(FILTER_DEFS).filter(([k]) => !COMMON_FILTERS.includes(k)).map(([k, v]) =>
+    `<div class="form-check"><input class="form-check-input" type="checkbox" value="${k}" id="cf-${k}"><label class="form-check-label small" for="cf-${k}">${v.label}</label></div>`).join(''));
 
   /* ---------- Thương hiệu ---------- */
   let editingBrand = null;

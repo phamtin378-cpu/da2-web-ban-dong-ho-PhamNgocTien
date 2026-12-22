@@ -6,7 +6,7 @@
 
 - HTML5, CSS3, JavaScript ES6 (thuần, không cần build)
 - Bootstrap 5.3, Bootstrap Icons
-- Swiper (slider), Chart.js (biểu đồ), SweetAlert2 (hộp thoại), qrcodejs (mã QR chuyển khoản)
+- Swiper (slider), SweetAlert2 (hộp thoại), qrcodejs (mã QR chuyển khoản)
 - Thư viện tải qua CDN – cần kết nối Internet khi chạy
 
 ## Cách chạy
@@ -45,7 +45,7 @@
 | Chức năng | Nhân viên | Admin |
 |---|:-:|:-:|
 | Tổng quan – việc cần xử lý | ✔ | ✔ |
-| Báo cáo doanh thu, biểu đồ | – | ✔ |
+| Báo cáo doanh thu, thống kê | – | ✔ |
 | Đơn hàng (xử lý trạng thái, in hóa đơn) | ✔ | ✔ |
 | Sản phẩm (thêm/sửa, tồn kho) / xóa | ✔ / – | ✔ |
 | Danh mục & thương hiệu | – | ✔ |

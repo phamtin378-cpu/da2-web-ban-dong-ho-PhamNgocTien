@@ -12,14 +12,20 @@
   }
   const S = DB.settings();
   const transferNote = `TIMEHOUSE ${o.id}`;
-  const needTransfer = o.paymentMethod === 'bank' && o.paymentStatus !== 'paid';
+  const cancelled = o.status === 'cancelled';
+  // Đơn đã hủy thì không hiện QR / thông tin chuyển khoản nữa
+  const needTransfer = !cancelled && o.paymentMethod === 'bank' && o.paymentStatus !== 'paid';
 
   root.innerHTML = `
   <div class="success-wrap">
     <div class="text-center">
+      ${cancelled ? `
+      <div class="success-icon bg-secondary"><i class="bi bi-x-lg"></i></div>
+      <h1 class="page-title mt-3">Đơn hàng đã bị hủy</h1>
+      <p class="text-muted-2">Đơn hàng này đã được hủy nên không cần thanh toán.${o.paymentStatus === 'refunded' ? ' Số tiền đã thanh toán sẽ được hoàn lại.' : ''}</p>` : `
       <div class="success-icon"><i class="bi bi-check-lg"></i></div>
       <h1 class="page-title mt-3">Đặt hàng thành công!</h1>
-      <p class="text-muted-2">Cảm ơn ${Utils.escape(u.name)} đã mua sắm tại TIMEHOUSE. Chúng tôi sẽ liên hệ xác nhận đơn trong thời gian sớm nhất.</p>
+      <p class="text-muted-2">Cảm ơn ${Utils.escape(u.name)} đã mua sắm tại TIMEHOUSE. Chúng tôi sẽ liên hệ xác nhận đơn trong thời gian sớm nhất.</p>`}
       <div class="order-code">Mã đơn hàng <strong>${o.id}</strong>
         <button class="btn btn-link btn-sm p-0 ms-1 text-dark" id="copyId" title="Sao chép mã đơn" aria-label="Sao chép mã đơn"><i class="bi bi-copy"></i></button></div>
     </div>

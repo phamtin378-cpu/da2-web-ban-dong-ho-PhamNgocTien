@@ -274,7 +274,7 @@
                   <div class="rv-actions mt-2">
                     <span class="small text-muted-2"><i class="bi bi-hand-thumbs-up"></i> ${r.helpful.length} hữu ích</span>
                     ${Reviews.editable(r) ? `<a href="chi-tiet-san-pham.html?id=${p.id}#write-review" class="small"><i class="bi bi-pencil"></i> Sửa</a>` : '<span class="small text-muted-2">Hết hạn sửa</span>'}
-                    <button type="button" class="js-del-review small" data-id="${r.id}"><i class="bi bi-trash"></i> Xóa</button>
+                    ${Reviews.editable(r) ? `<button type="button" class="js-del-review small" data-id="${r.id}"><i class="bi bi-trash"></i> Xóa</button>` : ''}
                   </div>
                 </div>
               </div></div>`;
@@ -447,8 +447,8 @@
       else Utils.toast('Các sản phẩm trong đơn hiện không còn hàng.', 'warning');
     } else if (b('.js-del-review')) {
       if (!await Utils.confirm('Xóa đánh giá này?', 'Thao tác không thể hoàn tác.', 'Xóa')) return;
-      Reviews.remove(b('.js-del-review').dataset.id);
-      Utils.toast('Đã xóa đánh giá.', 'info');
+      const r = Reviews.remove(b('.js-del-review').dataset.id);
+      Utils.toast(r.ok ? 'Đã xóa đánh giá.' : r.error, r.ok ? 'info' : 'error');
       renderReviews(); renderSide();
     } else if (b('.js-save') || b('.js-unsave')) {
       const code = (b('.js-save') || b('.js-unsave')).dataset.code;

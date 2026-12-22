@@ -218,7 +218,7 @@
           <ul><li><strong>Đổi mới trong 7 ngày</strong> nếu sản phẩm lỗi do nhà sản xuất (còn đầy đủ hộp, phụ kiện, tem, chưa qua sử dụng).</li>
           <li>Đổi sang sản phẩm khác (không lỗi) trong 3 ngày: thu phí 10% giá trị đơn hàng.</li>
           <li>Không áp dụng đổi trả với sản phẩm đã khắc tên, sản phẩm flash sale (trừ lỗi nhà sản xuất).</li>
-          <li>Hoàn tiền trong 3–7 ngày làm việc qua tài khoản ngân hàng hoặc thẻ đã thanh toán.</li></ul>`],
+          <li>Hoàn tiền trong 3–7 ngày làm việc qua tài khoản ngân hàng của khách (đơn đã chuyển khoản).</li></ul>`],
         ['van-chuyen', 'Vận chuyển', `
           <ul><li>Giao tiêu chuẩn 3–5 ngày làm việc: <strong>miễn phí</strong> cho đơn từ ${fp(S.freeShipThreshold)}, dưới mức này phí ${fp(S.shipFee)}.</li>
           <li>Dịch vụ khắc tên: ${fp(S.engraveFee)}/sản phẩm; gói quà kèm thiệp: ${fp(S.giftWrapFee)}/sản phẩm.</li>

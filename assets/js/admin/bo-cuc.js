@@ -128,7 +128,10 @@ const Admin = {
             return;
           }
           [...ch.attributes].forEach(at => {
-            const ok = ALLOWED[ch.tagName].includes(at.name) && !/^\s*javascript:/i.test(at.value);
+            // Bỏ ký tự điều khiển/khoảng trắng (trình duyệt cũng bỏ, vd "java\tscript:") rồi chỉ cho các giao thức an toàn
+            const v = at.value.replace(/[\x00-\x20]/g, '');
+            const safeUrl = /^(https?:|mailto:|tel:)/i.test(v) || !/^[a-z][a-z0-9+.-]*:/i.test(v);
+            const ok = ALLOWED[ch.tagName].includes(at.name) && (at.name !== 'href' || safeUrl);
             if (!ok) ch.removeAttribute(at.name);
           });
           if (ch.tagName === 'A') { ch.setAttribute('rel', 'noopener'); ch.setAttribute('target', '_blank'); }

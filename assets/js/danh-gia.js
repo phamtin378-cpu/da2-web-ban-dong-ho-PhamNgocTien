@@ -48,9 +48,18 @@ Object.assign(Reviews, {
     return { ok: true, review: r, edited: !!existing };
   },
 
+  // Khách chỉ xóa được đánh giá của mình trong thời hạn sửa (tránh xóa rồi viết lại để lách hạn 30 ngày).
+  // Nhân viên/admin xóa được mọi đánh giá.
   remove(id) {
+    const r = DB.find('reviews', id);
+    if (!r) return { ok: false, error: 'Không tìm thấy đánh giá.' };
+    if (Auth.is('customer')) {
+      if (r.userId !== Auth.user().id) return { ok: false, error: 'Bạn không thể xóa đánh giá này.' };
+      if (!Reviews.editable(r)) return { ok: false, error: 'Đã quá thời hạn sửa/xóa đánh giá.' };
+    }
     DB.delete('reviews', id);
     Reviews.invalidate();
+    return { ok: true };
   },
 
   toggleHelpful(id) {

@@ -55,9 +55,10 @@
       <div class="col-md-4"><label class="form-label" for="fMax">Giảm tối đa (₫)</label><input type="number" class="form-control" id="fMax" min="0" step="1000" value="${p.maxDiscount || ''}" placeholder="Không giới hạn"></div>`;
   }
   function flashTable() {
-    const opts = id => Catalog.products(true).map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${Utils.escape(x.name)} – ${fp(x.salePrice || x.price)}</option>`).join('');
+    // Sản phẩm của dòng đã bị xóa khỏi hệ thống → vẫn hiện để admin biết và xóa dòng
+    const opts = id => (Catalog.product(id) ? '' : `<option value="${id}" selected>(Sản phẩm đã bị xóa)</option>`) + Catalog.products(true).map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${Utils.escape(x.name)} – ${fp(x.salePrice || x.price)}</option>`).join('');
     return `<table class="table table-sm align-middle mb-2"><thead><tr><th>Sản phẩm</th><th style="width:140px">Giá flash (₫)</th><th style="width:90px">Số suất</th><th style="width:70px">Đã bán</th><th></th></tr></thead><tbody>
-      ${flashRows.map((r, i) => `<tr data-i="${i}"><td><select class="form-select form-select-sm js-fs-p">${opts(r.productId)}</select></td>
+      ${flashRows.map((r, i) => `<tr data-i="${i}"><td><select class="form-select form-select-sm js-fs-p"${r.sold ? ' disabled title="Đã có người mua nên không đổi được sản phẩm"' : ''}>${opts(r.productId)}</select></td>
         <td><input type="number" class="form-control form-control-sm js-fs-price" min="1000" step="1000" value="${r.salePrice || ''}"></td>
         <td><input type="number" class="form-control form-control-sm js-fs-quota" min="1" value="${r.quota || ''}"></td>
         <td class="small text-center">${r.sold || 0}</td>
@@ -98,7 +99,9 @@
   function readFlashRows() {
     $$('#flashBox tbody tr').forEach(tr => {
       const r = flashRows[+tr.dataset.i];
-      r.productId = $('.js-fs-p', tr).value;
+      // Dòng đã có người mua: giữ nguyên sản phẩm. Dòng chưa bán: đổi sản phẩm thì số đã bán tính lại từ 0
+      const pid = $('.js-fs-p', tr).value;
+      if (!r.sold && pid !== r.productId) { r.productId = pid; r.sold = 0; }
       r.salePrice = +$('.js-fs-price', tr).value;
       r.quota = +$('.js-fs-quota', tr).value;
     });
@@ -145,6 +148,7 @@
       flashRows.forEach((r, i) => {
         const p = Catalog.product(r.productId);
         const tr = $(`#flashBox tbody tr[data-i="${i}"]`);
+        if (!p) { Utils.setInvalid($('.js-fs-p', tr), 'Sản phẩm đã bị xóa – hãy xóa dòng này'); ok = false; return; }
         if (!(r.salePrice > 0) || r.salePrice >= (p.salePrice || p.price)) { Utils.setInvalid($('.js-fs-price', tr), 'Thấp hơn giá bán'); ok = false; }
         // Số suất còn lại (suất − đã bán) không được vượt tồn kho: suất đã bán đã được trừ khỏi kho rồi
         const maxQuota = (r.sold || 0) + p.stock;
@@ -173,6 +177,7 @@
         readFlashRows();
         const used = new Set(flashRows.map(r => r.productId));
         const p = Catalog.products().find(x => !used.has(x.id));
+        if (!p) { Utils.toast('Tất cả sản phẩm đang bán đã có trong chương trình.', 'warning'); return; }
         flashRows.push({ productId: p.id, salePrice: Math.round((p.salePrice || p.price) * 0.8 / 1000) * 1000, quota: Math.max(1, Math.min(10, p.stock)), sold: 0 });
         $('#flashBox').innerHTML = flashTable();
       } else if (e.target.closest('.js-fs-del')) {

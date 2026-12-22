@@ -39,6 +39,7 @@
   }
 
   /* ================= Thông tin & mua hàng ================= */
+  let flashTimer = null;
   function renderInfo() {
     const pr = Pricing.get(p);
     const rv = Reviews.stats(p.id);
@@ -112,7 +113,8 @@
         <li><i class="bi bi-truck"></i>Miễn phí giao hàng đơn từ ${Utils.formatPrice(S.freeShipThreshold)}</li>
       </ul>`;
 
-    if (pr.source === 'flash') Utils.countdown($('#pdCountdown'), pr.promo.end, () => location.reload());
+    clearInterval(flashTimer);
+    if (pr.source === 'flash') flashTimer = Utils.countdown($('#pdCountdown'), pr.promo.end, () => location.reload());
     bindInfo();
   }
 
@@ -358,14 +360,14 @@
       rvState.filter = 'all'; rvState.page = 1;
       renderReviews(); renderInfo();
     } catch {
-      Utils.toast('Không lưu được đánh giá – dung lượng ảnh quá lớn. Hãy bớt ảnh và thử lại.', 'error');
+      Utils.toast('Không lưu được đánh giá – bộ nhớ trình duyệt đã đầy. Vui lòng thử lại sau.', 'error');
     }
   });
   $('#rvDelete').addEventListener('click', async () => {
     if (!form.editing || !await Utils.confirm('Xóa đánh giá của bạn?', 'Thao tác này không thể hoàn tác.', 'Xóa')) return;
-    Reviews.remove(form.editing.id);
+    const r = Reviews.remove(form.editing.id);
     modal().hide();
-    Utils.toast('Đã xóa đánh giá.', 'info');
+    Utils.toast(r.ok ? 'Đã xóa đánh giá.' : r.error, r.ok ? 'info' : 'error');
     renderReviews(); renderInfo();
   });
 

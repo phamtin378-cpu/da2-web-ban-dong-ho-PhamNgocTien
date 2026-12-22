@@ -65,6 +65,11 @@
       </tbody></table><button type="button" class="btn btn-sm btn-outline-dark js-fs-add"><i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm</button>`;
   }
 
+  // Mã đã có người dùng (có lượt dùng hoặc có đơn hàng ghi mã này) → không cho đổi mã,
+  // vì đơn hàng lưu theo chữ mã: đổi mã sẽ làm sai lượt dùng mỗi khách và không hoàn được lượt khi hủy đơn.
+  const codeInOrders = code => !!code && DB.all('orders').some(o => o.couponCode === code);
+  const codeLocked = p => !!p && p.type === 'coupon' && (p.used > 0 || codeInOrders(p.code));
+
   function openForm(type, p) {
     editing = p ? p.id : null;
     p = p || { type, active: true, start: new Date().toISOString(), end: new Date(Date.now() + 7 * 86400000).toISOString() };
@@ -77,7 +82,8 @@
         <div class="col-md-6"><label class="form-label" for="fStart">Bắt đầu *</label><input type="datetime-local" class="form-control" id="fStart" value="${Admin.toLocalInput(p.start)}"></div>
         <div class="col-md-6"><label class="form-label" for="fEnd">Kết thúc *</label><input type="datetime-local" class="form-control" id="fEnd" value="${Admin.toLocalInput(p.end)}"></div>
         ${type === 'coupon' ? `
-          <div class="col-md-4"><label class="form-label" for="fCode">Mã *</label><input class="form-control text-uppercase" id="fCode" maxlength="20" value="${p.code || ''}"></div>
+          <div class="col-md-4"><label class="form-label" for="fCode">Mã *</label><input class="form-control text-uppercase" id="fCode" maxlength="20" value="${p.code || ''}"${codeLocked(editing && p) ? ' readonly' : ''}>
+            ${codeLocked(editing && p) ? '<div class="form-text">Mã đã có người dùng nên không thể đổi.</div>' : ''}</div>
           ${discountFields(p)}
           <div class="col-md-4"><label class="form-label" for="fMin">Đơn tối thiểu (₫)</label><input type="number" class="form-control" id="fMin" min="0" step="1000" value="${p.minOrder || 0}"></div>
           <div class="col-md-4"><label class="form-label" for="fLimit">Tổng lượt dùng</label><input type="number" class="form-control" id="fLimit" min="0" value="${p.usageLimit || ''}" placeholder="Không giới hạn"></div>
@@ -117,10 +123,19 @@
       if (!(val > 0)) fail('fValue', 'Mức giảm phải lớn hơn 0.');
       else if (v('fDType') === 'percent' && val > 90) fail('fValue', 'Phần trăm giảm tối đa 90%.');
       Object.assign(data, { discountType: v('fDType'), value: val, maxDiscount: num('fMax') || null });
-      const code = v('fCode').toUpperCase();
+      const old = editing ? DB.find('promotions', editing) : null;
+      // Mã bị khóa thì luôn giữ mã cũ, không tin giá trị trong ô nhập
+      const code = codeLocked(old) ? old.code : v('fCode').toUpperCase();
       if (!/^[A-Z0-9]{4,20}$/.test(code)) fail('fCode', 'Mã gồm 4–20 chữ cái/số, không dấu.');
       else if (Promo.all().some(p => p.type === 'coupon' && p.code === code && p.id !== editing)) fail('fCode', 'Mã đã tồn tại.');
-      Object.assign(data, { code, minOrder: num('fMin') || 0, usageLimit: num('fLimit') || 0, perUser: num('fPerUser') || 0 });
+      // Mã trùng với mã cũ đã xóa nhưng còn trong đơn hàng → lượt dùng cũ sẽ bị tính vào mã mới
+      else if ((!old || old.code !== code) && codeInOrders(code)) fail('fCode', 'Mã này đã được dùng trong đơn hàng cũ, hãy chọn mã khác.');
+      const minOrder = num('fMin') || 0, usageLimit = num('fLimit') || 0, used = old ? old.used || 0 : 0;
+      // Giảm cố định phải nhỏ hơn đơn tối thiểu, tránh đơn được giảm gần hết tiền hàng
+      if (v('fDType') === 'fixed' && val > 0 && val >= minOrder) fail('fMin', `Đơn tối thiểu phải lớn hơn mức giảm (${Utils.formatPrice(val)}).`);
+      // Tổng lượt không được nhỏ hơn số lượt đã dùng
+      if (usageLimit && usageLimit < used) fail('fLimit', `Tối thiểu ${used} (đã dùng ${used} lượt).`);
+      Object.assign(data, { code, minOrder, usageLimit, perUser: num('fPerUser') || 0 });
     }
     if (type === 'flashsale') {
       readFlashRows();

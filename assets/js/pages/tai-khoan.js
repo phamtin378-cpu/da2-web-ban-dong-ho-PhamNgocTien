@@ -320,7 +320,7 @@
       const st = Promo.status(c);
       const used = OrderCalc.couponUsage(c.code, u.id);
       const left = c.perUser ? c.perUser - used : null;
-      const unusable = st === 'ended' || st === 'paused' || (c.usageLimit && c.used >= c.usageLimit) || left === 0;
+      const unusable = st === 'ended' || st === 'paused' || (c.usageLimit && c.used >= c.usageLimit) || (left !== null && left <= 0);
       return `<div class="ticket ticket-lg${unusable ? ' disabled' : ''}">
         <div class="ticket-left">${c.discountType === 'percent' ? c.value + '%' : Math.round(c.value / 1000) + 'K'}</div>
         <div class="ticket-body">

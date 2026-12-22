@@ -144,6 +144,8 @@ const Orders = {
       items: calc.valid.map(l => ({
         productId: l.product.id, name: l.product.name, sku: l.product.sku,
         price: l.price.price, originalPrice: l.price.original, qty: l.qty, priceSource: l.price.source,
+        // Ghi lại chương trình flash sale đã áp dụng để hủy đơn hoàn đúng suất
+        flashId: l.price.source === 'flash' ? l.price.promo.id : null,
         services: {
           engrave: l.canEngrave && l.item.services.engrave ? String(l.item.services.engrave).trim() || null : null,
           giftWrap: !!l.item.services.giftWrap
@@ -170,11 +172,10 @@ const Orders = {
     });
     DB.save('products', products);
     const promos = DB.all('promotions');
-    order.items.filter(it => it.priceSource === 'flash').forEach(it => {
-      promos.filter(pr => pr.type === 'flashsale').forEach(fs => {
-        const fi = fs.items.find(x => x.productId === it.productId);
-        if (fi) fi.sold = Math.min(fi.quota, fi.sold + it.qty);
-      });
+    // Trừ suất flash sale: chỉ trừ ở đúng chương trình đã áp dụng giá, đúng số lượng mua
+    order.items.filter(it => it.flashId).forEach(it => {
+      const fi = Orders._flashItem(promos, it);
+      if (fi) fi.sold = Math.min(fi.quota, fi.sold + it.qty);
     });
     if (order.couponCode) {
       const c = promos.find(pr => pr.type === 'coupon' && pr.code === order.couponCode);
@@ -185,29 +186,49 @@ const Orders = {
     return { ok: true, order };
   },
 
-  // Khách hủy đơn (chỉ khi Chờ xác nhận) → hoàn kho
+  // Hủy đơn (chỉ khi Chờ xác nhận) → hoàn kho, suất flash sale, lượt dùng mã
   cancel(orderId, reason, by = Auth.user()) {
     const o = DB.find('orders', orderId);
     if (!o || o.status !== 'pending') return { ok: false, error: 'Chỉ có thể hủy đơn ở trạng thái Chờ xác nhận.' };
     return Orders.setStatus(orderId, 'cancelled', reason, by);
   },
 
-  // Đổi trạng thái (dùng cả cho nhân viên). Hủy → hoàn kho & lượt dùng mã.
+  // Dòng flash sale của 1 dòng hàng trong đơn. Đơn cũ chưa lưu flashId → lấy chương trình flash sale chứa sản phẩm.
+  _flashItem(promos, it) {
+    const fs = (it.flashId && promos.find(pr => pr.id === it.flashId)) ||
+      promos.find(pr => pr.type === 'flashsale' && pr.items.some(x => x.productId === it.productId));
+    return fs ? fs.items.find(x => x.productId === it.productId) || null : null;
+  },
+
+  // Đổi trạng thái (dùng cả cho nhân viên). Hủy → hoàn kho, suất flash sale & lượt dùng mã.
   setStatus(orderId, status, note = '', by = Auth.user()) {
     const o = DB.find('orders', orderId);
     if (!o) return { ok: false, error: 'Không tìm thấy đơn hàng.' };
+    // Chỉ được hủy khi đơn đang Chờ xác nhận (áp dụng cho cả khách lẫn nhân viên/admin)
+    if (status === 'cancelled' && o.status !== 'pending') return { ok: false, error: 'Chỉ có thể hủy đơn ở trạng thái Chờ xác nhận.' };
+    // Chỉ hoàn 1 lần: đơn đã hủy thì không hoàn lại nữa
     if (status === 'cancelled' && o.status !== 'cancelled') {
+      // Hoàn tồn kho (số lượng cửa hàng còn)
       const products = DB.all('products');
       o.items.forEach(it => {
         const p = products.find(x => x.id === it.productId);
         if (p) { p.stock += it.qty; p.sold = Math.max(0, p.sold - it.qty); }
       });
       DB.save('products', products);
+      const promos = DB.all('promotions');
+      // Hoàn suất flash sale (số lượng được bán giá ưu đãi), đúng số lượng đã mua.
+      // Flash sale còn thời gian → suất hoàn được người khác mua tiếp; đã kết thúc → không mở lại
+      // (trạng thái chương trình tính theo thời gian, xem Promo.status).
+      o.items.filter(it => it.priceSource === 'flash').forEach(it => {
+        const fi = Orders._flashItem(promos, it);
+        if (fi) fi.sold = Math.max(0, fi.sold - it.qty);
+      });
+      // Hoàn lượt dùng mã giảm giá
       if (o.couponCode) {
-        const promos = DB.all('promotions');
         const c = promos.find(pr => pr.type === 'coupon' && pr.code === o.couponCode);
-        if (c) { c.used = Math.max(0, c.used - 1); DB.save('promotions', promos); }
+        if (c) c.used = Math.max(0, c.used - 1);
       }
+      DB.save('promotions', promos);
     }
     const patch = {
       status,

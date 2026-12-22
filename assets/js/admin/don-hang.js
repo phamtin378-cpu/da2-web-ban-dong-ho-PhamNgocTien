@@ -5,7 +5,7 @@
   const PER = 12;
   const state = { status: Utils.param('status') || 'all', q: '', pay: Utils.param('pay') || '', from: '', to: '', page: 1 };
   // Bước tiếp theo hợp lệ của từng trạng thái
-  const NEXT = { pending: ['confirmed', 'cancelled'], confirmed: ['shipping', 'cancelled'], shipping: ['completed'], completed: [], cancelled: [] };
+  const NEXT = { pending: ['confirmed', 'cancelled'], confirmed: ['shipping'], shipping: ['completed'], completed: [], cancelled: [] };
   const NEXT_LABEL = { confirmed: 'Xác nhận đơn', shipping: 'Bàn giao vận chuyển', completed: 'Hoàn thành', cancelled: 'Hủy đơn' };
 
 
@@ -108,7 +108,7 @@
     let note = ($('#stNote') || {}).value || '';
     if (status === 'cancelled') {
       if (!note.trim()) { Utils.setInvalid($('#stNote'), 'Vui lòng nhập lý do hủy đơn.'); $('#stNote').focus(); return; }
-      if (!await Utils.confirm(`Hủy đơn ${id}?`, 'Tồn kho và lượt dùng mã giảm giá sẽ được hoàn lại.', 'Hủy đơn')) return;
+      if (!await Utils.confirm(`Hủy đơn ${id}?`, 'Tồn kho, suất flash sale và lượt dùng mã giảm giá sẽ được hoàn lại.', 'Hủy đơn')) return;
     }
     if (status === 'confirmed' && o.paymentMethod === 'bank' && o.paymentStatus === 'unpaid' &&
         !await Utils.confirm('Đơn chuyển khoản chưa thanh toán', 'Bạn vẫn muốn xác nhận đơn này?', 'Vẫn xác nhận')) return;

@@ -1,0 +1,446 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6" pages="12">
+  <diagram id="vopc1" name="1. Quản lý sản phẩm">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmQuanLySanPham" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="235" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlQuanLySanPham" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="235" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="SanPham" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="DanhMuc" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" value="ThuongHieu" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent3" value="DonHang" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="430" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc2" name="2. Quản lý danh mục">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmQuanLyDanhMuc" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlQuanLyDanhMuc" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="105" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="DanhMuc" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="SanPham" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc3" name="3. Quản lý thương hiệu">
+    <mxGraphModel dx="1030" dy="741" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="FrmQuanLyThuongHieu" vertex="1">
+          <mxGeometry height="80" width="150" x="40" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="CtrlQuanLyThuongHieu" vertex="1">
+          <mxGeometry height="80" width="130" x="380" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" edge="1" parent="1" source="frm" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="ThuongHieu" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="SanPham" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc4" name="4. Quản lý khuyến mãi">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmQuanLyKhuyenMai" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlQuanLyKhuyenMai" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="105" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="KhuyenMai" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="SanPham" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc7" name="7. Quản lý đơn hàng">
+    <mxGraphModel dx="1030" dy="741" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="FrmQuanLyDonHang" vertex="1">
+          <mxGeometry height="80" width="150" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="CtrlQuanLyDonHang" vertex="1">
+          <mxGeometry height="80" width="130" x="380" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" edge="1" parent="1" source="frm" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="DonHang" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="ChiTietDonHang" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="SanPham" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent3" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="NguoiDung" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent4" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="KhuyenMai" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c4" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc8" name="8. Quản lý bài viết">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmQuanLyBaiViet" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlQuanLyBaiViet" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="105" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="BaiViet" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="NguoiDung" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc9" name="9. Quản lý đánh giá">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmQuanLyDanhGia" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlQuanLyDanhGia" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="DanhGia" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="SanPham" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" value="NguoiDung" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc10" name="10. Thống kê">
+    <mxGraphModel dx="1030" dy="741" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="FrmThongKe" vertex="1">
+          <mxGeometry height="80" width="150" x="40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="CtrlThongKe" vertex="1">
+          <mxGeometry height="80" width="130" x="380" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" edge="1" parent="1" source="frm" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="DonHang" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="ChiTietDonHang" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="SanPham" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc11" name="11. Quản lý liên hệ">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmQuanLyLienHe" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlQuanLyLienHe" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="LienHe" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="NguoiDung" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" value="SanPham" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc12" name="12. Quản lý giỏ hàng">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmGioHang" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlGioHang" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="GioHang" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="SanPham" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" value="KhuyenMai" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc16" name="16. Đánh giá sản phẩm">
+    <mxGraphModel dx="1030" dy="741" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="FrmDanhGia" vertex="1">
+          <mxGeometry height="80" width="150" x="40" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="CtrlDanhGia" vertex="1">
+          <mxGeometry height="80" width="130" x="380" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" edge="1" parent="1" source="frm" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="DanhGia" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="SanPham" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="NguoiDung" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent3" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" value="DonHang" vertex="1">
+          <mxGeometry height="80" width="130" x="760" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3" edge="1" parent="1" source="ctrl" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" target="ent3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vopc17" name="17. Đặt hàng">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frm" value="FrmDatHang" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="CtrlDatHang" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="430" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fc" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="frm" target="ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent0" value="GioHang" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent1" value="DonHang" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent2" value="ChiTietDonHang" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent3" value="SanPham" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="430" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent4" value="NguoiDung" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="560" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c4" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent5" value="KhuyenMai" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="690" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c5" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ent6" value="DiaChi" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="760" y="820" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c6" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;" edge="1" parent="1" source="ctrl" target="ent6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
